@@ -1,0 +1,25 @@
+{
+  "status": "done",
+  "model": "qwen2.5:0.5b",
+  "usage": {
+    "completion_tokens": 300,
+    "prompt_tokens": 457,
+    "total_tokens": 757,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 456,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "elapsed": {
+    "total": 1.6813288999255747,
+    "first": 0.16341540007852018
+  },
+  "warnings": [],
+  "error": null,
+  "sse_deltas": 299,
+  "sse_done": true
+}
