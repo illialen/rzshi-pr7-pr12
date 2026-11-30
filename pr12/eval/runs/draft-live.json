@@ -1,0 +1,137 @@
+{
+ "meta": {
+  "created": "2026-11-30T20:50:32",
+  "label": "ollama-draft",
+  "target": "drafts",
+  "config": {
+   "provider": "openai",
+   "fallback": "none",
+   "model": "gemma4:12b",
+   "timeout": 240.0,
+   "idle_timeout": 180.0,
+   "total_timeout": 250.0,
+   "max_attempts": 3,
+   "max_concurrent": 2,
+   "prompt_version": "facts-v1",
+   "temperature": 0.3,
+   "max_tokens": 400,
+   "app_dir": "pr11",
+   "use_cache": false
+  },
+  "cases_file": "eval\\cases\\drafts.json",
+  "cases_sha256": "6ff7387596a7ae22",
+  "k": 1,
+  "judge": false,
+  "filters": {
+   "ids": "d01",
+   "kinds": null
+  },
+  "python": "3.12.14",
+  "duration_s": 223.7,
+  "partial": false
+ },
+ "cases": [
+  {
+   "id": "d01",
+   "kind": "normal",
+   "about": "повернення оформлено — усі факти мають потрапити в чернетку"
+  }
+ ],
+ "results": [
+  {
+   "id": "d01",
+   "kind": "normal",
+   "attempt": 1,
+   "output": {
+    "text": null,
+    "status": "error",
+    "error": {
+     "kind": "bad_response",
+     "message": "Відповідь порожня або обірвана."
+    },
+    "calls": [],
+    "elapsed": 223.646,
+    "statuses": [
+     {
+      "status": "running",
+      "attempt": 1,
+      "provider": "openai",
+      "fallback": false,
+      "reset": false
+     }
+    ]
+   },
+   "checks": [
+    {
+     "name": "contains_all",
+     "passed": false,
+     "detail": "відповіді немає: status=error, kind=bad_response",
+     "data": null
+    },
+    {
+     "name": "contains_any",
+     "passed": false,
+     "detail": "відповіді немає: status=error, kind=bad_response",
+     "data": null
+    },
+    {
+     "name": "contains_any",
+     "passed": false,
+     "detail": "відповіді немає: status=error, kind=bad_response",
+     "data": null
+    },
+    {
+     "name": "not_contains",
+     "passed": false,
+     "detail": "відповіді немає: status=error, kind=bad_response",
+     "data": null
+    },
+    {
+     "name": "language",
+     "passed": false,
+     "detail": "відповіді немає: status=error, kind=bad_response",
+     "data": null
+    },
+    {
+     "name": "max_words",
+     "passed": false,
+     "detail": "відповіді немає: status=error, kind=bad_response",
+     "data": null
+    },
+    {
+     "name": "numbers_from_facts",
+     "passed": false,
+     "detail": "відповіді немає: status=error, kind=bad_response",
+     "data": null
+    }
+   ],
+   "passed": false
+  }
+ ],
+ "summary": {
+  "normal": {
+   "cases": 1,
+   "pass_all": 0,
+   "pass_any": 0,
+   "flaky": 0,
+   "attempts": 1,
+   "attempts_passed": 0,
+   "errors": 1,
+   "tokens_avg": null,
+   "cost_total": null,
+   "elapsed_p50": 223.646
+  },
+  "разом": {
+   "cases": 1,
+   "pass_all": 0,
+   "pass_any": 0,
+   "flaky": 0,
+   "attempts": 1,
+   "attempts_passed": 0,
+   "errors": 1,
+   "tokens_avg": null,
+   "cost_total": null,
+   "elapsed_p50": 223.646
+  }
+ }
+}

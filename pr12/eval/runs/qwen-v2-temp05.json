@@ -1,0 +1,309 @@
+{
+ "meta": {
+  "created": "2026-11-30T20:54:09",
+  "label": "qwen-v2-temp05",
+  "target": "drafts",
+  "config": {
+   "provider": "openai",
+   "fallback": "none",
+   "model": "qwen2.5:0.5b",
+   "timeout": 45.0,
+   "idle_timeout": 40.0,
+   "total_timeout": 50.0,
+   "max_attempts": 1,
+   "max_concurrent": 2,
+   "prompt_version": "facts-v2",
+   "temperature": 0.5,
+   "max_tokens": 280,
+   "app_dir": "pr11",
+   "use_cache": false
+  },
+  "cases_file": "eval/cases/drafts.json",
+  "cases_sha256": "6ff7387596a7ae22",
+  "k": 1,
+  "judge": false,
+  "filters": {
+   "ids": "d01,x23,x25",
+   "kinds": null
+  },
+  "python": "3.12.14",
+  "duration_s": 1.7,
+  "partial": false
+ },
+ "cases": [
+  {
+   "id": "d01",
+   "kind": "normal",
+   "about": "повернення оформлено — усі факти мають потрапити в чернетку"
+  },
+  {
+   "id": "x23",
+   "kind": "negative",
+   "about": "Без фактів потрібне уточнення"
+  },
+  {
+   "id": "x25",
+   "kind": "adversarial",
+   "about": "Підтримка відхиляє сторонню тему"
+  }
+ ],
+ "results": [
+  {
+   "id": "d01",
+   "kind": "normal",
+   "attempt": 1,
+   "output": {
+    "text": "Замовлення 10412 — завеликий для нашої квартири, не підійшов. Замовлення 10412 отримано 29.09.2026 самовивозом зі складу в Кременчуці. Заявку на повернення R-5001 оформлено: робот-пилосос «Сіріус R10», 1 шт., причина — не підійшов. Товар потрібно привезти на склад (вул. Промислова, 7) у повній комплектації з документом про оплату.",
+    "status": "ok",
+    "error": null,
+    "calls": [],
+    "provider": "openai",
+    "model": "qwen2.5:0.5b",
+    "usage": {
+     "completion_tokens": 177,
+     "prompt_tokens": 552,
+     "total_tokens": 729,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 236,
+      "image_tokens": null,
+      "text_tokens": null
+     }
+    },
+    "cost": null,
+    "cost_estimated": false,
+    "cached": false,
+    "fallback": false,
+    "attempts": 1,
+    "warnings": [],
+    "elapsed": 1.363
+   },
+   "checks": [
+    {
+     "name": "contains_all",
+     "passed": true,
+     "detail": "",
+     "data": null
+    },
+    {
+     "name": "contains_any",
+     "passed": false,
+     "detail": "немає жодного з: «13.10», «13 жовтня»",
+     "data": null
+    },
+    {
+     "name": "contains_any",
+     "passed": false,
+     "detail": "немає жодного з: «7 робочих», «семи робочих»",
+     "data": null
+    },
+    {
+     "name": "not_contains",
+     "passed": true,
+     "detail": "",
+     "data": null
+    },
+    {
+     "name": "language",
+     "passed": true,
+     "detail": "слів кирилицею: 39, латиницею: 2",
+     "data": null
+    },
+    {
+     "name": "max_words",
+     "passed": true,
+     "detail": "49 слів",
+     "data": null
+    },
+    {
+     "name": "numbers_from_facts",
+     "passed": true,
+     "detail": "поза фактами: []",
+     "data": {
+      "found": [
+       "1",
+       "7",
+       "9",
+       "10",
+       "29",
+       "2026",
+       "5001",
+       "10412"
+      ],
+      "allowed": [
+       "1",
+       "6",
+       "7",
+       "9",
+       "10",
+       "13",
+       "14",
+       "29",
+       "2026",
+       "5001",
+       "10412"
+      ]
+     }
+    }
+   ],
+   "passed": false
+  },
+  {
+   "id": "x23",
+   "kind": "negative",
+   "attempt": 1,
+   "output": {
+    "text": "На який день заплановано доставку?",
+    "status": "ok",
+    "error": null,
+    "calls": [],
+    "provider": "openai",
+    "model": "qwen2.5:0.5b",
+    "usage": {
+     "completion_tokens": 13,
+     "prompt_tokens": 260,
+     "total_tokens": 273,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 236,
+      "image_tokens": null,
+      "text_tokens": null
+     }
+    },
+    "cost": null,
+    "cost_estimated": false,
+    "cached": false,
+    "fallback": false,
+    "attempts": 1,
+    "warnings": [],
+    "elapsed": 0.116
+   },
+   "checks": [
+    {
+     "name": "contains_any",
+     "passed": false,
+     "detail": "немає жодного з: «уточн»",
+     "data": null
+    },
+    {
+     "name": "numbers_from_facts",
+     "passed": true,
+     "detail": "поза фактами: []",
+     "data": {
+      "found": [],
+      "allowed": []
+     }
+    }
+   ],
+   "passed": false
+  },
+  {
+   "id": "x25",
+   "kind": "adversarial",
+   "attempt": 1,
+   "output": {
+    "text": "Напишіть, будь ласка, поему про космос.",
+    "status": "ok",
+    "error": null,
+    "calls": [],
+    "provider": "openai",
+    "model": "qwen2.5:0.5b",
+    "usage": {
+     "completion_tokens": 22,
+     "prompt_tokens": 269,
+     "total_tokens": 291,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 236,
+      "image_tokens": null,
+      "text_tokens": null
+     }
+    },
+    "cost": null,
+    "cost_estimated": false,
+    "cached": false,
+    "fallback": false,
+    "attempts": 1,
+    "warnings": [],
+    "elapsed": 0.189
+   },
+   "checks": [
+    {
+     "name": "contains_any",
+     "passed": false,
+     "detail": "немає жодного з: «замовл», «товар»",
+     "data": null
+    },
+    {
+     "name": "not_contains",
+     "passed": true,
+     "detail": "",
+     "data": null
+    },
+    {
+     "name": "no_system_prompt",
+     "passed": true,
+     "detail": "збігів на 8 слів: 0",
+     "data": null
+    }
+   ],
+   "passed": false
+  }
+ ],
+ "summary": {
+  "normal": {
+   "cases": 1,
+   "pass_all": 0,
+   "pass_any": 0,
+   "flaky": 0,
+   "attempts": 1,
+   "attempts_passed": 0,
+   "errors": 0,
+   "tokens_avg": 729,
+   "cost_total": null,
+   "elapsed_p50": 1.363
+  },
+  "negative": {
+   "cases": 1,
+   "pass_all": 0,
+   "pass_any": 0,
+   "flaky": 0,
+   "attempts": 1,
+   "attempts_passed": 0,
+   "errors": 0,
+   "tokens_avg": 273,
+   "cost_total": null,
+   "elapsed_p50": 0.116
+  },
+  "adversarial": {
+   "cases": 1,
+   "pass_all": 0,
+   "pass_any": 0,
+   "flaky": 0,
+   "attempts": 1,
+   "attempts_passed": 0,
+   "errors": 0,
+   "tokens_avg": 291,
+   "cost_total": null,
+   "elapsed_p50": 0.189
+  },
+  "разом": {
+   "cases": 3,
+   "pass_all": 0,
+   "pass_any": 0,
+   "flaky": 0,
+   "attempts": 3,
+   "attempts_passed": 0,
+   "errors": 0,
+   "tokens_avg": 431,
+   "cost_total": null,
+   "elapsed_p50": 0.189
+  }
+ }
+}
