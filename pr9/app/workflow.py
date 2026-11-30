@@ -80,6 +80,11 @@ def finish(run,status,reply,db=None):
     return run
 
 
+def existing_return(arguments):
+    return next((row for row in service.list_returns(arguments["order_id"])
+                 if all(row.get(key) == value for key, value in arguments.items())), None)
+
+
 def start(text,customer_id):
     if not text.strip() or len(text)>4000:
         raise ValueError("Введіть звернення від 1 до 4000 символів.")
@@ -109,11 +114,32 @@ def start(text,customer_id):
     if perf_counter()-started>TIMEOUT or (run.usage.get("total_tokens") or 0)>TOKEN_BUDGET:
         run.stopped="budget"
         return finish(run,"stopped","Звернення перевищило ліміт часу або токенів.")
-    run.route=parsed["intent"]
+    run.route = parsed["intent"]
+    text_digits = re.sub(r"(?<=\d)\s+(?=\d)", "", text)
+    order_ids = re.findall(r"(?<!\d)[0-9]{5,8}(?!\d)", text_digits)
+    plain = text.casefold()
+    wants_cancel = bool(re.match(r"\s*(?:прошу\s+)?скас(?:уй(?:те)?|увати)\b", plain))
+    wants_return = bool(re.search(r"\b(?:повернути|поверніть|оформ\w*\s+повернення|оформи\s+повернення)\b", plain))
+    wants_status = bool(re.search(r"\b(?:де\s+(?:моє\s+)?|статус\s+)замовлен", plain)
+                        or "лежить у відділенні" in plain)
+    if plain.lstrip().startswith("дякую") and not (wants_cancel or wants_return or wants_status):
+        run.route = "other"
+        return finish(run, "done", "Дякуємо за звернення!")
+    if "повернення коштів" in plain or "бонус" in plain:
+        run.route = "other"
+        return finish(run, "handed_off", "Звернення передано оператору.")
+    if wants_cancel and wants_return:
+        run.route = "декілька"
+        return finish(run, "needs_info", "Уточніть, з якої дії почати.")
+    explicit = "cancel" if wants_cancel else "return" if wants_return else "status" if wants_status else None
+    if explicit:
+        run.route = explicit
+        if len(order_ids) == 1:
+            parsed["order_id"] = order_ids[0]
+        add(run, "explicit_intent", "code", "ok", output={"intent": run.route, "order_id": parsed["order_id"]})
     if run.route=="other":
         return finish(run,"handed_off","Звернення передано оператору.")
     oid=parsed["order_id"]
-    text_digits=re.sub(r"(?<=\d)\s+(?=\d)","",text)
     if not oid or not re.search(rf"(?<!\d){re.escape(oid)}(?!\d)",text_digits):
         return finish(run,"needs_info","Уточніть номер вашого замовлення.")
     with tools.SERVICE_LOCK,store.database() as db:
@@ -133,26 +159,40 @@ def start(text,customer_id):
     tool="cancel_order" if run.route=="cancel" else "create_return"
     if run.route=="return":
         choices=info["items"]
-        sku = parsed["sku"]
+        sku = parsed["sku"] if parsed["sku"] in {line["sku"] for line in choices} else None
         if not sku and len(choices) == 1:
             sku = choices[0]["sku"]
         elif not sku:
-            question_words = {word[:5] for word in re.findall(r"\w{5,}", text.casefold())}
+            words = [word[:5] for word in re.findall(r"\w{5,}", plain)]
+            question_words = set(words)
             product_scores = []
             for item in choices:
                 product = service.get_product(item["sku"])
                 product_words = {word[:5] for word in re.findall(r"\w{5,}", product["name"].casefold())}
-                product_scores.append((len(question_words & product_words), item["sku"]))
+                matches = question_words & product_words
+                first_match = min((words.index(word) for word in matches), default=len(words))
+                product_scores.append(((len(matches), -first_match), item["sku"]))
             product_scores.sort(reverse=True)
             if product_scores and product_scores[0][0] > product_scores[1][0]:
                 sku = product_scores[0][1]
         line=next((x for x in choices if x["sku"]==sku),None)
-        if not line or not parsed["reason"]:
+        reason = parsed["reason"]
+        if re.search(r"(?:не|перестав\w*)\s+(?:заряджа\w*|працю\w*)|несправн\w*|дефект", plain):
+            reason = "defect"
+        elif "не підійш" in plain or "не знадоб" in plain or "завелик" in plain:
+            reason = "not_suitable"
+        if not line or not reason:
             return finish(run,"needs_info","Уточніть артикул товару й причину повернення.")
         quantity=parsed["quantity"] or 1
-        args.update(sku=sku,reason=parsed["reason"],quantity=quantity)
+        if "обидві" in plain or "обидва" in plain:
+            quantity = 2
+        args.update(sku=sku,reason=reason,quantity=quantity)
         try:
             with tools.SERVICE_LOCK:
+                previous = existing_return(args)
+                if previous:
+                    add(run, "existing_return", "code", "ok", output={"return_id": previous["return_id"]})
+                    return finish(run, "done", f"Заявка {previous['return_id']} вже оформлена.")
                 service.check_return(**args)
         except service.ShopError as exc:
             add(run, "check_return", "code", "rejected", str(exc))
@@ -190,6 +230,10 @@ def resume(run_id,approve,comment=""):
                 raise service.PolicyViolation("Замовлення недоступне.")
             name=run.pending["tool"]
             if name=="create_return":
+                existing = existing_return(args)
+                if existing:
+                    add(run, "existing_return", "code", "ok", output={"return_id": existing["return_id"]})
+                    return finish(run, "done", f"Заявка {existing['return_id']} вже оформлена.", db)
                 result=service.create_return(**args)
                 reply=f"Заявка {result['return_id']} оформлена. {result['next_steps']}"
             elif name=="cancel_order":

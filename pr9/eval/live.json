@@ -1,0 +1,263 @@
+[
+  {
+    "run_id": "84781d0692cb48f3b7eb41170443f96e",
+    "customer_id": "C-1001",
+    "text": "Де моє замовлення 10458?",
+    "status": "done",
+    "route": "status",
+    "steps": [
+      {
+        "n": 1,
+        "name": "parse",
+        "kind": "model",
+        "status": "ok",
+        "detail": null,
+        "input": null,
+        "output": {
+          "intent": "other",
+          "order_id": "10458",
+          "sku": null,
+          "reason": null,
+          "quantity": null
+        },
+        "elapsed": null,
+        "usage": null,
+        "at": "2026-11-30T19:55:11.373698+00:00"
+      },
+      {
+        "n": 2,
+        "name": "explicit_intent",
+        "kind": "code",
+        "status": "ok",
+        "detail": null,
+        "input": null,
+        "output": {
+          "intent": "status",
+          "order_id": "10458"
+        },
+        "elapsed": null,
+        "usage": null,
+        "at": "2026-11-30T19:55:11.373698+00:00"
+      },
+      {
+        "n": 3,
+        "name": "get_order",
+        "kind": "tool",
+        "status": "ok",
+        "detail": null,
+        "input": null,
+        "output": {
+          "order_id": "10458",
+          "created_at": "2026-10-03",
+          "status": "shipped",
+          "status_label": "Передано в доставку",
+          "total": "5898.00",
+          "items": [
+            {
+              "sku": "VEGA-S",
+              "quantity": 1
+            },
+            {
+              "sku": "VEGA-STRAP",
+              "quantity": 1
+            }
+          ],
+          "delivery": {
+            "method": "branch",
+            "city": "Київ",
+            "carrier": "Нова пошта",
+            "tracking": "20450012345678",
+            "delivered_at": null
+          }
+        },
+        "elapsed": null,
+        "usage": null,
+        "at": "2026-11-30T19:55:11.377716+00:00"
+      }
+    ],
+    "data": {},
+    "pending": null,
+    "decision": null,
+    "reply": "Замовлення 10458: Передано в доставку. Номер відправлення: 20450012345678.",
+    "stopped": null,
+    "usage": {
+      "completion_tokens": 36,
+      "prompt_tokens": 130,
+      "total_tokens": 166,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 110,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "model": 0.7346
+    },
+    "created_at": "2026-11-30T19:55:10.418351+00:00",
+    "updated_at": "2026-11-30T19:55:11.377716+00:00",
+    "mode": "workflow",
+    "limits": {
+      "max_steps": 12,
+      "timeout": 65.0,
+      "token_budget": 8000
+    }
+  },
+  {
+    "run_id": "114fcf756cf14c80b50b20f803cfe1ef",
+    "customer_id": "C-1001",
+    "text": "Скасуйте моє замовлення 10463.",
+    "status": "done",
+    "route": "cancel",
+    "steps": [
+      {
+        "n": 1,
+        "name": "parse",
+        "kind": "model",
+        "status": "ok",
+        "detail": null,
+        "input": null,
+        "output": {
+          "intent": "other",
+          "order_id": "10463",
+          "sku": null,
+          "reason": "not_suitable",
+          "quantity": null
+        },
+        "elapsed": null,
+        "usage": null,
+        "at": "2026-11-30T19:55:12.088603+00:00"
+      },
+      {
+        "n": 2,
+        "name": "explicit_intent",
+        "kind": "code",
+        "status": "ok",
+        "detail": null,
+        "input": null,
+        "output": {
+          "intent": "cancel",
+          "order_id": "10463"
+        },
+        "elapsed": null,
+        "usage": null,
+        "at": "2026-11-30T19:55:12.088603+00:00"
+      },
+      {
+        "n": 3,
+        "name": "get_order",
+        "kind": "tool",
+        "status": "ok",
+        "detail": null,
+        "input": null,
+        "output": {
+          "order_id": "10463",
+          "created_at": "2026-10-05",
+          "status": "preparing",
+          "status_label": "Готується",
+          "total": "947.00",
+          "items": [
+            {
+              "sku": "ORN-CASE",
+              "quantity": 1
+            },
+            {
+              "sku": "USB-C2",
+              "quantity": 2
+            }
+          ],
+          "delivery": {
+            "method": "courier",
+            "city": "Київ",
+            "carrier": "Нова пошта",
+            "tracking": null,
+            "delivered_at": null
+          }
+        },
+        "elapsed": null,
+        "usage": null,
+        "at": "2026-11-30T19:55:12.092683+00:00"
+      },
+      {
+        "n": 4,
+        "name": "approval",
+        "kind": "human",
+        "status": "waiting",
+        "detail": null,
+        "input": null,
+        "output": null,
+        "elapsed": null,
+        "usage": null,
+        "at": "2026-11-30T19:55:12.092683+00:00"
+      },
+      {
+        "n": 5,
+        "name": "approval",
+        "kind": "human",
+        "status": "ok",
+        "detail": null,
+        "input": null,
+        "output": null,
+        "elapsed": null,
+        "usage": null,
+        "at": "2026-11-30T19:55:12.113815+00:00"
+      },
+      {
+        "n": 6,
+        "name": "cancel_order",
+        "kind": "tool",
+        "status": "ok",
+        "detail": null,
+        "input": null,
+        "output": {
+          "order_id": "10463"
+        },
+        "elapsed": null,
+        "usage": null,
+        "at": "2026-11-30T19:55:12.113815+00:00"
+      }
+    ],
+    "data": {},
+    "pending": {
+      "tool": "cancel_order",
+      "arguments": {
+        "order_id": "10463"
+      },
+      "summary": "Скасування замовлення",
+      "grounds": "Замовлення 10463 належить клієнту. Статус: Готується."
+    },
+    "decision": {
+      "approve": true,
+      "comment": "",
+      "at": "2026-11-30T19:55:12.113815+00:00"
+    },
+    "reply": "Замовлення 10463 скасовано.",
+    "stopped": null,
+    "usage": {
+      "completion_tokens": 43,
+      "prompt_tokens": 133,
+      "total_tokens": 176,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 110,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "model": 0.6769
+    },
+    "created_at": "2026-11-30T19:55:11.396779+00:00",
+    "updated_at": "2026-11-30T19:55:12.113815+00:00",
+    "mode": "workflow",
+    "limits": {
+      "max_steps": 12,
+      "timeout": 65.0,
+      "token_budget": 8000
+    }
+  }
+]
