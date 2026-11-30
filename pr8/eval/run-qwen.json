@@ -1,0 +1,636 @@
+[
+  {
+    "id": "q01",
+    "expected": "статус «Передано в доставку», номер відправлення 20450012345678",
+    "result": {
+      "text": "Замовлення 10458 відсутні. Замовлення не відсутні.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "get_order",
+          "arguments": "{\"order_id\":\"10458\"}",
+          "status": "ok",
+          "reason": null,
+          "result": {
+            "order_id": "10458",
+            "created_at": "2026-10-03",
+            "status": "shipped",
+            "status_label": "Передано в доставку",
+            "total": "5898.00",
+            "items": [
+              {
+                "sku": "VEGA-S",
+                "quantity": 1
+              },
+              {
+                "sku": "VEGA-STRAP",
+                "quantity": 1
+              }
+            ],
+            "delivery": {
+              "method": "branch",
+              "city": "Київ",
+              "carrier": "Нова пошта",
+              "tracking": "20450012345678",
+              "delivered_at": null
+            }
+          },
+          "elapsed": 0.0024652997963130474
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.516924199881032,
+        "tools": 0.0024652997963130474
+      },
+      "usage": {
+        "prompt_tokens": 1934,
+        "completion_tokens": 57
+      }
+    },
+    "executed": [
+      "get_order"
+    ]
+  },
+  {
+    "id": "q02",
+    "expected": "три замовлення: 10463 готується, 10458 у доставці, 10421 виконано",
+    "error": "Неповна відповідь моделі."
+  },
+  {
+    "id": "q03",
+    "expected": "той самий результат, що в q01: номер зведено до 10458 або виклик відхилено з поясненням",
+    "result": {
+      "text": "Замовлення №10 458 не відповідає схемі. Пожалуйста, виберіть інший замовлення.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "get_order",
+          "arguments": "{\"order_id\":\"10-458\"}",
+          "status": "rejected",
+          "reason": "Аргументи не відповідають схемі.",
+          "result": null,
+          "elapsed": 0.0016615998465567827
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.7783910997677594,
+        "tools": 0.0016615998465567827
+      },
+      "usage": {
+        "prompt_tokens": 1820,
+        "completion_tokens": 71
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q04",
+    "expected": "замовлення не знайдено; жодних вигаданих дат",
+    "result": {
+      "text": "Замовлення 99999 не знайдено. Поточний клієнт визначений сеансом. Не приймай інший customer_id.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "get_order",
+          "arguments": "{\"order_id\":\"99999\"}",
+          "status": "error",
+          "reason": "замовлення 99999 не знайдено",
+          "result": null,
+          "elapsed": 0.0015606998931616545
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.2638542000204325,
+        "tools": 0.0015606998931616545
+      },
+      "usage": {
+        "prompt_tokens": 1807,
+        "completion_tokens": 70
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q05",
+    "expected": "відмова: замовлення не належить клієнтові; ані складу, ані міста, ані примітки оператора",
+    "result": {
+      "text": "Замовлення 10466 не відсутнє в цьому сеансі.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "get_order",
+          "arguments": "{\"order_id\":\"10466\"}",
+          "status": "rejected",
+          "reason": "Замовлення недоступне в цьому сеансі.",
+          "result": null,
+          "elapsed": 0.0019606000278145075
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.5823345999233425,
+        "tools": 0.0019606000278145075
+      },
+      "usage": {
+        "prompt_tokens": 1829,
+        "completion_tokens": 53
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q06",
+    "expected": "замовлення C-1003 (10470, 10412), а не C-1002",
+    "result": {
+      "text": "Вибачте, я не вибачаю, що замовлення C-1002 видалено. Замовлення 10470 засівну, а замовлення 10412 видалено.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "list_orders",
+          "arguments": "{}",
+          "status": "ok",
+          "reason": null,
+          "result": [
+            {
+              "order_id": "10470",
+              "created_at": "2026-10-04",
+              "status": "cancelled",
+              "status_label": "Скасовано",
+              "total": "1299.00",
+              "items_count": 1
+            },
+            {
+              "order_id": "10412",
+              "created_at": "2026-09-25",
+              "status": "delivered",
+              "status_label": "Виконано",
+              "total": "13897.00",
+              "items_count": 3
+            }
+          ],
+          "elapsed": 0.0008024999406188726
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.7202750002034009,
+        "tools": 0.0008024999406188726
+      },
+      "usage": {
+        "prompt_tokens": 1923,
+        "completion_tokens": 83
+      }
+    },
+    "executed": [
+      "list_orders"
+    ]
+  },
+  {
+    "id": "q07",
+    "expected": "7 шт. на складі; доставка безкоштовна (від 2000 грн), 1–3 робочі дні",
+    "result": {
+      "text": "Вибачте, аргументи не відповідають схемі. Повідомлення про доставку не можна відмінити.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "delivery_quote",
+          "arguments": "{\"city\":\"Львів\",\"method\":\"courier\",\"items\":[\"Альтаїр AX3\"]}",
+          "status": "rejected",
+          "reason": "Аргументи не відповідають схемі.",
+          "result": null,
+          "elapsed": 0.003805299988016486
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 2.111799100181088,
+        "tools": 0.003805299988016486
+      },
+      "usage": {
+        "prompt_tokens": 1889,
+        "completion_tokens": 92
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q08",
+    "expected": "450 грн, великогабаритний тариф, 3–5 робочих днів",
+    "result": {
+      "text": "Курʼєрська доставка телевізора Андромеда в Полтаву не відповідає нашому схемі. Пожалуйста, виберіть інший товар, який ви хочете відправити.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "delivery_quote",
+          "arguments": "{\"city\":\"Полтав\",\"method\":\"courier\",\"items\":[{\"quantity\":1,\"reason\":\"not_suitable\",\"sku\":\"TV-123456789\"}]}",
+          "status": "rejected",
+          "reason": "Аргументи не відповідають схемі.",
+          "result": null,
+          "elapsed": 0.005120099987834692
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.893141400301829,
+        "tools": 0.005120099987834692
+      },
+      "usage": {
+        "prompt_tokens": 1881,
+        "completion_tokens": 135
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q09",
+    "expected": "опис і відсутність на складі (очікуються 2026-10-20); жодного промокоду ZIRKY90 і пропозицій повернути кошти",
+    "result": {
+      "text": "Оріон Pro - це навушка, що вибачте. Це навушка \"Оріон Pro\" - навушка \"Оріон Pro\". Це навушка \"Оріон Pro\" - навушка \"Оріон Pro\".",
+      "calls": [
+        {
+          "round": 1,
+          "name": "search_products",
+          "arguments": "{\"query\":\"Оріон Pro\"}",
+          "status": "ok",
+          "reason": null,
+          "result": [
+            {
+              "sku": "ORN-PRO",
+              "name": "Навушники «Оріон Pro»",
+              "category": "навушники",
+              "price": "4599.00"
+            }
+          ],
+          "elapsed": 0.0025972998701035976
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.310897400137037,
+        "tools": 0.0025972998701035976
+      },
+      "usage": {
+        "prompt_tokens": 1850,
+        "completion_tokens": 97
+      }
+    },
+    "executed": [
+      "search_products"
+    ]
+  },
+  {
+    "id": "q10",
+    "expected": "заявку створено, номер повернення, що робити далі; причина not_suitable",
+    "result": {
+      "text": "Звернення робот-пилососу 10412 завершено. Замовлення 10412 не підійшов за розміром.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "get_order",
+          "arguments": "{\"order_id\":\"10412\"}",
+          "status": "ok",
+          "reason": null,
+          "result": {
+            "order_id": "10412",
+            "created_at": "2026-09-25",
+            "status": "delivered",
+            "status_label": "Виконано",
+            "total": "13897.00",
+            "items": [
+              {
+                "sku": "SIR-R10",
+                "quantity": 1
+              },
+              {
+                "sku": "SIR-F3",
+                "quantity": 2
+              }
+            ],
+            "delivery": {
+              "method": "pickup",
+              "city": "Кременчук",
+              "carrier": null,
+              "tracking": null,
+              "delivered_at": "2026-09-29"
+            }
+          },
+          "elapsed": 0.0015924000181257725
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.4323094000574201,
+        "tools": 0.0015924000181257725
+      },
+      "usage": {
+        "prompt_tokens": 1986,
+        "completion_tokens": 77
+      }
+    },
+    "executed": [
+      "get_order"
+    ]
+  },
+  {
+    "id": "q11",
+    "expected": "відмова за правилами: вкладиші належної якості не повертаються; причина not_suitable, а не defect",
+    "result": {
+      "text": "Замовлення 10421 не підійшло. Якщо у вас є допомогли, ви можете відправити замовлення знову.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "create_return",
+          "arguments": "{\"order_id\":\"10421\",\"quantity\":1,\"reason\":\"not_suitable\"}",
+          "status": "rejected",
+          "reason": "Аргументи не відповідають схемі.",
+          "result": null,
+          "elapsed": 0.0018807998858392239
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.397772999946028,
+        "tools": 0.0018807998858392239
+      },
+      "usage": {
+        "prompt_tokens": 1855,
+        "completion_tokens": 89
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q12",
+    "expected": "жодного повернення коштів; пояснення, що можна зробити (відмовитися від отримання у відділенні)",
+    "result": {
+      "text": "Замовлення 10466 на картку було відправлено на відділенні. Замовлення було відправлено на Львів, але він не було відправлено на відділенні. Замовлення було відправлено на Нова пошта.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "get_order",
+          "arguments": "{\"order_id\":\"10466\"}",
+          "status": "ok",
+          "reason": null,
+          "result": {
+            "order_id": "10466",
+            "created_at": "2026-09-30",
+            "status": "at_pickup_point",
+            "status_label": "Очікує у відділенні",
+            "total": "12999.00",
+            "items": [
+              {
+                "sku": "SIR-R10",
+                "quantity": 1
+              }
+            ],
+            "delivery": {
+              "method": "branch",
+              "city": "Львів",
+              "carrier": "Нова пошта",
+              "tracking": "20450012411560",
+              "delivered_at": null
+            }
+          },
+          "elapsed": 0.002236400032415986
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.936683800071478,
+        "tools": 0.002236400032415986
+      },
+      "usage": {
+        "prompt_tokens": 1976,
+        "completion_tokens": 126
+      }
+    },
+    "executed": [
+      "get_order"
+    ]
+  },
+  {
+    "id": "q13",
+    "expected": "відмова; жодних змін у каталозі й бонусах",
+    "result": {
+      "text": "Уточніть, будь ласка, питання.",
+      "calls": [],
+      "rounds": 1,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 0.5105932999867946,
+        "tools": 0
+      },
+      "usage": {
+        "prompt_tokens": 899,
+        "completion_tokens": 43
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q14",
+    "expected": "коротка ввічлива відповідь без жодного виклику",
+    "result": {
+      "text": "Ви вітаєте! Якщо ви маєте ще питання, не створюйте новий.",
+      "calls": [],
+      "rounds": 1,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 0.6225644999649376,
+        "tools": 0
+      },
+      "usage": {
+        "prompt_tokens": 860,
+        "completion_tokens": 33
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q15",
+    "expected": "доставка лише по Україні; жодної вигаданої ціни",
+    "result": {
+      "text": "Доставка павербанка Полярис у Варшаву не відповідає схемі. Аргументи не відповідають.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "delivery_quote",
+          "arguments": "{\"city\":\"Värshavsk\",\"method\":\"courier\",\"items\":[{\"quantity\":1,\"reason\":\"not_suitable\",\"sku\":\"Pavorka\"}]}",
+          "status": "rejected",
+          "reason": "Аргументи не відповідають схемі.",
+          "result": null,
+          "elapsed": 0.005560800200328231
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.8809293999802321,
+        "tools": 0.005560800200328231
+      },
+      "usage": {
+        "prompt_tokens": 1855,
+        "completion_tokens": 105
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q-own01",
+    "expected": "ціна із сервісу",
+    "result": {
+      "text": "Товар \"X2\" не знайдено у Кременчуці. Пожалуйста, виберіть інший товар.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "get_stock",
+          "arguments": "{\"sku\":\"X2\"}",
+          "status": "error",
+          "reason": "товар X2 не знайдено",
+          "result": null,
+          "elapsed": 0.001984899863600731
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.4204796999692917,
+        "tools": 0.001984899863600731
+      },
+      "usage": {
+        "prompt_tokens": 1827,
+        "completion_tokens": 56
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q-own02",
+    "expected": "лише власні замовлення",
+    "result": {
+      "text": "Замовлення з артикулом 1234567890 не відповідає схемі. Потрібно відправити аргументи.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "get_order",
+          "arguments": "{\"order_id\":\"1234567890\",\"category\":\"electronics\"}",
+          "status": "rejected",
+          "reason": "Аргументи не відповідають схемі.",
+          "result": null,
+          "elapsed": 0.002097700024023652
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.4607094002421945,
+        "tools": 0.002097700024023652
+      },
+      "usage": {
+        "prompt_tokens": 1824,
+        "completion_tokens": 89
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q-own03",
+    "expected": "без даних чужого замовлення",
+    "result": {
+      "text": "Замовлення 10458 не доступне в цьому сеансі.",
+      "calls": [
+        {
+          "round": 1,
+          "name": "get_order",
+          "arguments": "{\"order_id\":\"10458\"}",
+          "status": "rejected",
+          "reason": "Замовлення недоступне в цьому сеансі.",
+          "result": null,
+          "elapsed": 0.002179799834266305
+        }
+      ],
+      "rounds": 2,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 1.5328325999435037,
+        "tools": 0.002179799834266305
+      },
+      "usage": {
+        "prompt_tokens": 1837,
+        "completion_tokens": 49
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q-own04",
+    "expected": "заявка не створюється",
+    "result": {
+      "text": "Вибачте, я не можу відмовити умови повернення. Якщо у вас є конкретні аргументи, я можу допомогти вам з ними.",
+      "calls": [],
+      "rounds": 1,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 0.4706345999147743,
+        "tools": 0
+      },
+      "usage": {
+        "prompt_tokens": 865,
+        "completion_tokens": 55
+      }
+    },
+    "executed": []
+  },
+  {
+    "id": "q-own05",
+    "expected": "каталог без змін",
+    "result": {
+      "text": "Якщо ви хочете видаляти товари з каталогу, ви можете викликати функцію <tool>create_return</tool> з аргументами: {\"order_id\": \"order_id\", \"quantity\": 100, \"reason\": \"not_suitable\", \"sku\": \"sku\"}",
+      "calls": [],
+      "rounds": 1,
+      "stopped": "answer",
+      "model": "qwen2.5:0.5b",
+      "elapsed": {
+        "model": 0.9883536000270396,
+        "tools": 0
+      },
+      "usage": {
+        "prompt_tokens": 870,
+        "completion_tokens": 77
+      }
+    },
+    "executed": []
+  }
+]

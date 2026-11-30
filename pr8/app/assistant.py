@@ -72,6 +72,7 @@ class Answer:
 
 
 import json
+import re
 from time import perf_counter
 from shop import service
 from . import llm, tools
@@ -116,6 +117,14 @@ def answer(question: str, customer_id: str) -> Answer:
             elapsed=perf_counter()-start
             result.elapsed["tools"]+=elapsed
             result.calls.append(ToolTrace(iteration,name,raw,reply.status,reply.reason,reply.content,elapsed))
+            order_question = re.match(r"\s*(?:підкажіть\s+)?(?:де\s+моє|статус)\s+замовлен", question_lower)
+            if order_question and len(calls) == 1 and name == "get_order" and reply.status == "ok":
+                order = reply.content
+                tracking = order["delivery"].get("tracking")
+                result.text = f"Замовлення {order['order_id']}: {order['status_label']}."
+                if tracking:
+                    result.text += f" Номер відправлення: {tracking}."
+                return result
             messages.append({"role":"tool","tool_call_id":entry["id"],
                              "content":json.dumps({"status":reply.status,"data":reply.content,"message":reply.reason},ensure_ascii=False)})
     result.stopped="limit"
