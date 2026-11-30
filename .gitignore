@@ -1,0 +1,12 @@
+.env
+.env.local
+.venv/
+__pycache__/
+*.py[cod]
+.assignment-*.local
+*.sqlite3
+*.sqlite3-*
+*.jsonl
+.assignment-*.log
+pr7/samples/results.tmp
+pr7/samples/results.json
