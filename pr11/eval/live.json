@@ -1,0 +1,24 @@
+{
+  "status": "done",
+  "model": "qwen2.5:0.5b",
+  "usage": {
+    "completion_tokens": 132,
+    "prompt_tokens": 552,
+    "total_tokens": 684,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 5,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "cost": 0.000494475,
+  "elapsed": {
+    "total": 16.80172109999694,
+    "first": 15.781835400033742
+  },
+  "warnings": [],
+  "error": null
+}

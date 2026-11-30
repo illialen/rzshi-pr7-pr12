@@ -148,9 +148,13 @@ def run_attempt(provider,request,on_delta,is_cancelled,deadline):
             if is_cancelled():
                 raise ProviderError("cancelled","Генерацію скасовано.")
             now=perf_counter()
-            left=min(deadline,started+TIMEOUT,idle)-now
-            if left<=0:
-                raise ProviderError("timeout","Перевищено таймаут генерації.",retryable=True)
+            if now >= deadline:
+                raise ProviderError("timeout", "Вичерпано загальний час.")
+            if now >= started + TIMEOUT:
+                raise ProviderError("timeout", "Вичерпано час окремої спроби.", retryable=True)
+            if now >= idle:
+                raise ProviderError("timeout", "Потік не надсилає фрагменти вчасно.", retryable=True)
+            left = min(deadline, started + TIMEOUT, idle) - now
             try:
                 item=events.get(timeout=min(.1,left))
             except Empty:

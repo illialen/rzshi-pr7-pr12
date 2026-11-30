@@ -37,6 +37,7 @@ from typing import Iterator
 from .base import Chunk, ProviderError, Request, Result
 
 
+import os
 from time import perf_counter
 from openai import OpenAI, APIError, APIConnectionError, APITimeoutError
 
@@ -66,9 +67,14 @@ class OpenAICompatProvider:
         self.client=OpenAI(base_url=base_url,api_key=api_key,timeout=timeout,max_retries=0)
 
     def call(self,request,stream=False):
-        return self.client.chat.completions.create(model=request.model or self.model,
-            messages=request.messages,temperature=request.temperature,max_tokens=request.max_tokens,stream=stream,
-            **({"stream_options":{"include_usage":True}} if stream else {}))
+        options = {"stream_options": {"include_usage": True}} if stream else {}
+        if effort := os.getenv("LLM_REASONING_EFFORT"):
+            options["reasoning_effort"] = effort
+        return self.client.chat.completions.create(
+            model=request.model or self.model, messages=request.messages,
+            temperature=request.temperature, max_tokens=request.max_tokens,
+            stream=stream, **options,
+        )
 
     def complete(self,request):
         start=perf_counter()
