@@ -78,7 +78,7 @@ def load_cases(path: Path) -> list[dict]:
 
 
 def file_sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+    return hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()[:16]
 
 
 def slim(output: dict) -> dict:
