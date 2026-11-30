@@ -1,0 +1,33 @@
+{
+  "provider": "mock-1",
+  "order": [
+    "d01",
+    "d04",
+    "d05",
+    "d01",
+    "d05",
+    "d04",
+    "d01",
+    "d04",
+    "d05",
+    "d04",
+    "d05",
+    "d01"
+  ],
+  "results": {
+    "off": {
+      "requests": 12,
+      "cache_hits": 0,
+      "attempts": 12,
+      "total_cost": 0.026160000000000003,
+      "median_s": 0.08428264991380274
+    },
+    "on": {
+      "requests": 12,
+      "cache_hits": 9,
+      "attempts": 3,
+      "total_cost": 0.006540000000000001,
+      "median_s": 0.008025349932722747
+    }
+  }
+}
