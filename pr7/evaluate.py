@@ -3,6 +3,7 @@ import argparse
 import copy
 import json
 import os
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from PIL import Image, ImageEnhance
 from app import extraction, llm
@@ -19,8 +20,31 @@ def fields(value, path=""):
     return {path:value}
 
 
-def comparable(value):
+NUMERIC_FIELDS = {"quantity", "price", "amount", "total_without_vat", "vat", "total"}
+
+
+def comparable(path, value):
+    if path.rsplit(".", 1)[-1] in NUMERIC_FIELDS and value is not None:
+        try:
+            return Decimal(str(value).replace(",", "."))
+        except InvalidOperation:
+            pass
     return " ".join(str(value).split()).casefold()
+
+
+def compare_fields(actual, expected):
+    results = {}
+    for path in sorted(actual.keys() | expected.keys()):
+        value, reference = actual.get(path), expected.get(path)
+        if comparable(path, value) == comparable(path, reference):
+            results[path] = "correct"
+        elif reference is None:
+            results[path] = "invented"
+        elif value is None:
+            results[path] = "missing"
+        else:
+            results[path] = "wrong"
+    return results
 
 
 def main():
@@ -47,6 +71,11 @@ def main():
         with Image.open(samples/"clean"/file) as image:
             ImageEnhance.Brightness(image.convert("RGB")).enhance(.58).save(own/name)
         truth[f"own/{name}"]=copy.deepcopy(truth[f"clean/{file}"])
+    if (own / "degraded-06.jpg").is_file():
+        truth["own/degraded-06.jpg"] = copy.deepcopy(truth["clean/rahunok-06.png"])
+    phone_name = "own/phone-02.jpg"
+    if (samples / phone_name).is_file():
+        truth[phone_name] = copy.deepcopy(truth["clean/rahunok-02.png"])
     rows=[]
     for side in args.side:
         os.environ["IMAGE_MAX_SIDE"]=str(side)
@@ -58,9 +87,13 @@ def main():
                 result=extraction.process((samples/file).read_bytes())
                 seen=fields(result.document)
                 known=fields(expected["fields"])
+                fields_report = compare_fields(seen, known)
                 row.update(decision=result.decision, usage=result.usage, elapsed=result.elapsed,
-                           mismatches=[k for k,v in known.items() if comparable(v)!=comparable(seen.get(k))],
+                                                      image=result.image, model=result.model,
+                           field_results=fields_report,
+                           mismatches=[path for path, state in fields_report.items() if state != "correct"],
                            fields_checked=len(known), issues=[i.rule for i in result.issues])
+                row["silent_errors"] = row["mismatches"] if result.decision == "auto" else []
             except (llm.LLMError,ImageError) as exc:
                 row.update(status=exc.status,error=str(exc))
             rows.append(row)

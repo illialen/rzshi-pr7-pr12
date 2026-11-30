@@ -10,3 +10,6 @@ __pycache__/
 .assignment-*.log
 pr7/samples/results.tmp
 pr7/samples/results.json
+pr7/samples/own/phone-02.jpg
+*.local.json
+pr12/eval/runs/*.json.tmp

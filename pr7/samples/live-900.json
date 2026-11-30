@@ -1,0 +1,9 @@
+[
+  {
+    "file": "clean/rahunok-01.png",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 504,
+    "error": "Модель не встигла відповісти. Спробуйте ще раз."
+  }
+]
