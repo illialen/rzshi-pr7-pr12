@@ -3,6 +3,7 @@ import argparse
 import copy
 import json
 import os
+from collections import Counter
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from PIL import Image, ImageEnhance
@@ -47,13 +48,33 @@ def compare_fields(actual, expected):
     return results
 
 
+def summarize(rows):
+    critical = {".number", ".date", ".buyer.code", ".supplier.code", ".supplier.iban", ".total"}
+    for side in sorted({row["side"] for row in rows}):
+        size_rows = [row for row in rows if row["side"] == side]
+        for folder in dict.fromkeys(row["file"].split("/")[0] for row in size_rows):
+            batch = [row for row in size_rows if row["file"].startswith(folder + "/")]
+            decisions = Counter(row.get("decision", f"http_{row.get('status')}") for row in batch)
+            exact = sum(row.get("decision") == row["expected_decision"] for row in batch)
+            fields = Counter(state for row in batch for state in row.get("field_results", {}).values())
+            critical_fields = Counter(state for row in batch
+                                      for path, state in row.get("field_results", {}).items() if path in critical)
+            silent = sum(len(row.get("silent_errors", [])) for row in batch)
+            print(f"{side} {folder}: рішення {exact}/{len(batch)} {dict(decisions)}, "
+                  f"поля {dict(fields)}, критичні {dict(critical_fields)}, тихі помилки {silent}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rules-only", action="store_true", help="Перевірити чисту розмітку без моделі.")
     parser.add_argument("--side", nargs="+", type=int, default=[1600, 900])
     parser.add_argument("--files", nargs="+", help="Шляхи до вибраних файлів відносно samples.")
     parser.add_argument("--out", type=Path, default=samples/"results.json")
+    parser.add_argument("--summary", type=Path, help="Підсумувати збережений JSON без викликів моделі.")
     args = parser.parse_args()
+    if args.summary:
+        summarize(json.loads(args.summary.read_text(encoding="utf-8")))
+        return
     truth = json.loads((samples/"expected.json").read_text(encoding="utf-8"))
     if args.rules_only:
         for file, expected in truth.items():
@@ -82,14 +103,15 @@ def main():
         for file,expected in truth.items():
             if args.files and file not in args.files:
                 continue
-            row={"file":file,"side":side,"expected_decision":expected["expected_decision"]}
+            row = {"file": file, "side": side, "expected_decision": expected["expected_decision"],
+                   "model": os.getenv("LLM_MODEL")}
             try:
                 result=extraction.process((samples/file).read_bytes())
                 seen=fields(result.document)
                 known=fields(expected["fields"])
                 fields_report = compare_fields(seen, known)
                 row.update(decision=result.decision, usage=result.usage, elapsed=result.elapsed,
-                                                      image=result.image, model=result.model,
+                           image=result.image, model=result.model,
                            field_results=fields_report,
                            mismatches=[path for path, state in fields_report.items() if state != "correct"],
                            fields_checked=len(known), issues=[i.rule for i in result.issues])
@@ -102,6 +124,7 @@ def main():
             alt.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
             alt.replace(path)
             print(file,side,row.get("decision",row.get("status")),flush=True)
+    summarize(rows)
 
 if __name__=="__main__":
     main()

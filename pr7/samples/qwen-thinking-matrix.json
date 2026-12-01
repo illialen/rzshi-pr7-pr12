@@ -1,0 +1,422 @@
+[
+  {
+    "file": "clean/rahunok-01.png",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-01-blur.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-01-lowres.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-01-jpeg.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-01-faded.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-01-photo.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-01-crop.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-02.png",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-03.png",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-03-blur.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-03-lowres.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-03-jpeg.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-03-faded.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-03-photo.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-03-crop.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-04.png",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-05.png",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-05-blur.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-05-lowres.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-05-jpeg.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-05-faded.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-05-photo.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-05-crop.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-06.png",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-07.png",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-08.png",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/nakladna-09.png",
+    "side": 1600,
+    "expected_decision": "reject",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "own/dark-01.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "own/dark-05.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "own/degraded-06.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-01.png",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-01-blur.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-01-lowres.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-01-jpeg.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-01-faded.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-01-photo.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-01-crop.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-02.png",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-03.png",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-03-blur.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-03-lowres.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-03-jpeg.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-03-faded.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-03-photo.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-03-crop.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 504,
+    "error": "Модель не встигла відповісти. Спробуйте ще раз."
+  },
+  {
+    "file": "clean/rahunok-04.png",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 504,
+    "error": "Модель не встигла відповісти. Спробуйте ще раз."
+  },
+  {
+    "file": "clean/rahunok-05.png",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-05-blur.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-05-lowres.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-05-jpeg.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-05-faded.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-05-photo.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "degraded/rahunok-05-crop.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-06.png",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-07.png",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/rahunok-08.png",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "clean/nakladna-09.png",
+    "side": 900,
+    "expected_decision": "reject",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "own/dark-01.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "own/dark-05.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  },
+  {
+    "file": "own/degraded-06.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "status": 502,
+    "error": "Відповідь обірвалася через ліміт токенів."
+  }
+]
