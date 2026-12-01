@@ -1,0 +1,5574 @@
+[
+  {
+    "file": "clean/rahunok-01.png",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 429,
+      "prompt_tokens": 1247,
+      "total_tokens": 1676,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1246,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.06688160006888211,
+      "model": 25.3836,
+      "rules": 0.0005697000306099653
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 179639
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 89728
+      }
+    },
+    "field_results": {
+      ".buyer.code": "wrong",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "wrong",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.code",
+      ".buyer.name",
+      ".date",
+      ".number",
+      ".supplier.code"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "code_checksum",
+      "code_checksum",
+      "buyer",
+      "iban_registry"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-01-blur.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 401,
+      "prompt_tokens": 1247,
+      "total_tokens": 1648,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.06939499988220632,
+      "model": 18.7946,
+      "rules": 0.0013931000139564276
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 92034
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 46555
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-01-lowres.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 411,
+      "prompt_tokens": 1247,
+      "total_tokens": 1658,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.0031562999356538057,
+      "model": 13.9637,
+      "rules": 0.0006160999182611704
+    },
+    "image": {
+      "original": {
+        "width": 396,
+        "height": 561,
+        "bytes": 27949
+      },
+      "sent": {
+        "width": 396,
+        "height": 561,
+        "bytes": 36593
+      }
+    },
+    "field_results": {
+      ".buyer.code": "wrong",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "wrong",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.code",
+      ".buyer.name",
+      ".date",
+      ".items[0].name",
+      ".items[1].name",
+      ".items[2].name",
+      ".number"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "code_checksum",
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-01-jpeg.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 414,
+      "prompt_tokens": 1247,
+      "total_tokens": 1661,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.05037650000303984,
+      "model": 14.6744,
+      "rules": 0.0008982999715954065
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 66954
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 88496
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-01-faded.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 414,
+      "prompt_tokens": 1247,
+      "total_tokens": 1661,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.044060900108888745,
+      "model": 14.82,
+      "rules": 0.0007778001017868519
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 95358
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 42645
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number",
+      ".supplier.name"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "buyer",
+      "iban_registry"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-01-photo.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 413,
+      "prompt_tokens": 1247,
+      "total_tokens": 1660,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.06329760001972318,
+      "model": 14.8071,
+      "rules": 0.0007187000010162592
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1789,
+        "bytes": 170172
+      },
+      "sent": {
+        "width": 624,
+        "height": 900,
+        "bytes": 95617
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[1].name",
+      ".number"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-01-crop.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 391,
+      "prompt_tokens": 1250,
+      "total_tokens": 1641,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.025899300118908286,
+      "model": 14.3437,
+      "rules": 0.0006875998806208372
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 678,
+        "bytes": 102631
+      },
+      "sent": {
+        "width": 900,
+        "height": 492,
+        "bytes": 87644
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "invented",
+      ".total_without_vat": "invented",
+      ".valid_until": "correct",
+      ".vat": "invented"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".number",
+      ".total",
+      ".total_without_vat",
+      ".vat"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "buyer",
+      "arithmetic_subtotal",
+      "arithmetic_vat"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-02.png",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 452,
+      "prompt_tokens": 1247,
+      "total_tokens": 1699,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.05017470009624958,
+      "model": 14.941,
+      "rules": 0.0007066999096423388
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 174163
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 87880
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".number",
+      ".supplier.name"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "iban_registry"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-03.png",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 794,
+      "prompt_tokens": 1247,
+      "total_tokens": 2041,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.05546379997394979,
+      "model": 21.2183,
+      "rules": 0.0008388001006096601
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 212004
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 116824
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "correct",
+      ".items[10].name": "correct",
+      ".items[10].price": "correct",
+      ".items[10].quantity": "correct",
+      ".items[10].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "wrong",
+      ".items[4].name": "correct",
+      ".items[4].price": "wrong",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "correct",
+      ".items[5].name": "wrong",
+      ".items[5].price": "wrong",
+      ".items[5].quantity": "correct",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "correct",
+      ".items[6].name": "wrong",
+      ".items[6].price": "wrong",
+      ".items[6].quantity": "correct",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "correct",
+      ".items[7].name": "correct",
+      ".items[7].price": "correct",
+      ".items[7].quantity": "correct",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "wrong",
+      ".items[8].name": "wrong",
+      ".items[8].price": "wrong",
+      ".items[8].quantity": "correct",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "wrong",
+      ".items[9].name": "wrong",
+      ".items[9].price": "wrong",
+      ".items[9].quantity": "correct",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "wrong",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "wrong"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[4].amount",
+      ".items[4].price",
+      ".items[5].name",
+      ".items[5].price",
+      ".items[6].name",
+      ".items[6].price",
+      ".items[8].amount",
+      ".items[8].name",
+      ".items[8].price",
+      ".items[9].amount",
+      ".items[9].name",
+      ".items[9].price",
+      ".supplier.iban",
+      ".supplier.name",
+      ".vat"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer",
+      "iban_format",
+      "iban_registry",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_subtotal",
+      "arithmetic_vat",
+      "arithmetic_total"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-03-blur.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 847,
+      "prompt_tokens": 1247,
+      "total_tokens": 2094,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.0490902999881655,
+      "model": 27.1617,
+      "rules": 0.000912100076675415
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 112642
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 59177
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "wrong",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "correct",
+      ".items[10].name": "correct",
+      ".items[10].price": "correct",
+      ".items[10].quantity": "correct",
+      ".items[10].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "correct",
+      ".items[4].name": "wrong",
+      ".items[4].price": "wrong",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "correct",
+      ".items[5].name": "wrong",
+      ".items[5].price": "correct",
+      ".items[5].quantity": "correct",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "correct",
+      ".items[6].name": "wrong",
+      ".items[6].price": "correct",
+      ".items[6].quantity": "correct",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "correct",
+      ".items[7].name": "wrong",
+      ".items[7].price": "correct",
+      ".items[7].quantity": "correct",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "correct",
+      ".items[8].name": "wrong",
+      ".items[8].price": "correct",
+      ".items[8].quantity": "correct",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "correct",
+      ".items[9].name": "wrong",
+      ".items[9].price": "correct",
+      ".items[9].quantity": "correct",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "wrong",
+      ".supplier.iban": "wrong",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "wrong"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[0].name",
+      ".items[1].name",
+      ".items[2].name",
+      ".items[4].name",
+      ".items[4].price",
+      ".items[5].name",
+      ".items[6].name",
+      ".items[7].name",
+      ".items[8].name",
+      ".items[9].name",
+      ".supplier.code",
+      ".supplier.iban",
+      ".supplier.name",
+      ".vat"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "code_checksum",
+      "buyer",
+      "iban_format",
+      "iban_registry",
+      "arithmetic_line",
+      "arithmetic_total"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-03-lowres.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 842,
+      "prompt_tokens": 1247,
+      "total_tokens": 2089,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.003638099879026413,
+      "model": 34.0404,
+      "rules": 0.0008437000215053558
+    },
+    "image": {
+      "original": {
+        "width": 396,
+        "height": 561,
+        "bytes": 35519
+      },
+      "sent": {
+        "width": 396,
+        "height": 561,
+        "bytes": 46645
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "wrong",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "wrong",
+      ".items[10].name": "correct",
+      ".items[10].price": "wrong",
+      ".items[10].quantity": "correct",
+      ".items[10].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "wrong",
+      ".items[3].name": "correct",
+      ".items[3].price": "wrong",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "correct",
+      ".items[4].name": "wrong",
+      ".items[4].price": "correct",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "correct",
+      ".items[5].name": "wrong",
+      ".items[5].price": "correct",
+      ".items[5].quantity": "correct",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "correct",
+      ".items[6].name": "wrong",
+      ".items[6].price": "correct",
+      ".items[6].quantity": "correct",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "correct",
+      ".items[7].name": "correct",
+      ".items[7].price": "correct",
+      ".items[7].quantity": "correct",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "wrong",
+      ".items[8].name": "wrong",
+      ".items[8].price": "correct",
+      ".items[8].quantity": "correct",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "correct",
+      ".items[9].name": "wrong",
+      ".items[9].price": "correct",
+      ".items[9].quantity": "correct",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "wrong",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "wrong"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[0].name",
+      ".items[10].amount",
+      ".items[10].price",
+      ".items[1].name",
+      ".items[2].name",
+      ".items[3].amount",
+      ".items[3].price",
+      ".items[4].name",
+      ".items[5].name",
+      ".items[6].name",
+      ".items[8].amount",
+      ".items[8].name",
+      ".items[9].name",
+      ".supplier.iban",
+      ".vat"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer",
+      "iban_format",
+      "iban_registry",
+      "arithmetic_line",
+      "arithmetic_subtotal",
+      "arithmetic_vat",
+      "arithmetic_total"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-03-jpeg.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 794,
+      "prompt_tokens": 1247,
+      "total_tokens": 2041,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.051398999989032745,
+      "model": 33.0958,
+      "rules": 0.0007630998734384775
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 82043
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 115941
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "correct",
+      ".items[10].name": "correct",
+      ".items[10].price": "correct",
+      ".items[10].quantity": "correct",
+      ".items[10].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "wrong",
+      ".items[4].name": "correct",
+      ".items[4].price": "wrong",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "correct",
+      ".items[5].name": "wrong",
+      ".items[5].price": "wrong",
+      ".items[5].quantity": "correct",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "correct",
+      ".items[6].name": "wrong",
+      ".items[6].price": "wrong",
+      ".items[6].quantity": "correct",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "correct",
+      ".items[7].name": "wrong",
+      ".items[7].price": "correct",
+      ".items[7].quantity": "correct",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "wrong",
+      ".items[8].name": "correct",
+      ".items[8].price": "wrong",
+      ".items[8].quantity": "correct",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "wrong",
+      ".items[9].name": "wrong",
+      ".items[9].price": "wrong",
+      ".items[9].quantity": "correct",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "wrong",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "wrong"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[4].amount",
+      ".items[4].price",
+      ".items[5].name",
+      ".items[5].price",
+      ".items[6].name",
+      ".items[6].price",
+      ".items[7].name",
+      ".items[8].amount",
+      ".items[8].price",
+      ".items[9].amount",
+      ".items[9].name",
+      ".items[9].price",
+      ".supplier.iban",
+      ".supplier.name",
+      ".vat"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer",
+      "iban_format",
+      "iban_registry",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_subtotal",
+      "arithmetic_vat",
+      "arithmetic_total"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-03-faded.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 842,
+      "prompt_tokens": 1247,
+      "total_tokens": 2089,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.053849800024181604,
+      "model": 26.6933,
+      "rules": 0.0008302000351250172
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 121740
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 56175
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "correct",
+      ".items[10].name": "correct",
+      ".items[10].price": "correct",
+      ".items[10].quantity": "correct",
+      ".items[10].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "correct",
+      ".items[4].name": "correct",
+      ".items[4].price": "correct",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "correct",
+      ".items[5].name": "wrong",
+      ".items[5].price": "correct",
+      ".items[5].quantity": "correct",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "correct",
+      ".items[6].name": "wrong",
+      ".items[6].price": "correct",
+      ".items[6].quantity": "correct",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "correct",
+      ".items[7].name": "wrong",
+      ".items[7].price": "correct",
+      ".items[7].quantity": "correct",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "wrong",
+      ".items[8].name": "correct",
+      ".items[8].price": "correct",
+      ".items[8].quantity": "correct",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "correct",
+      ".items[9].name": "wrong",
+      ".items[9].price": "correct",
+      ".items[9].quantity": "correct",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "wrong",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "wrong"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".items[5].name",
+      ".items[6].name",
+      ".items[7].name",
+      ".items[8].amount",
+      ".items[9].name",
+      ".supplier.iban",
+      ".supplier.name",
+      ".vat"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer",
+      "iban_format",
+      "iban_registry",
+      "arithmetic_line",
+      "arithmetic_subtotal",
+      "arithmetic_vat",
+      "arithmetic_total"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-03-photo.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 789,
+      "prompt_tokens": 1247,
+      "total_tokens": 2036,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.05275789997540414,
+      "model": 26.7562,
+      "rules": 0.0008898000232875347
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1789,
+        "bytes": 193401
+      },
+      "sent": {
+        "width": 624,
+        "height": 900,
+        "bytes": 107952
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "missing",
+      ".items[10].name": "missing",
+      ".items[10].price": "missing",
+      ".items[10].quantity": "missing",
+      ".items[10].unit": "missing",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "wrong",
+      ".items[4].name": "correct",
+      ".items[4].price": "wrong",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "wrong",
+      ".items[5].name": "wrong",
+      ".items[5].price": "wrong",
+      ".items[5].quantity": "wrong",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "wrong",
+      ".items[6].name": "wrong",
+      ".items[6].price": "wrong",
+      ".items[6].quantity": "wrong",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "wrong",
+      ".items[7].name": "wrong",
+      ".items[7].price": "wrong",
+      ".items[7].quantity": "wrong",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "wrong",
+      ".items[8].name": "wrong",
+      ".items[8].price": "wrong",
+      ".items[8].quantity": "wrong",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "wrong",
+      ".items[9].name": "wrong",
+      ".items[9].price": "wrong",
+      ".items[9].quantity": "wrong",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "wrong",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "wrong",
+      ".vat": "wrong"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[10].amount",
+      ".items[10].name",
+      ".items[10].price",
+      ".items[10].quantity",
+      ".items[10].unit",
+      ".items[4].amount",
+      ".items[4].price",
+      ".items[5].amount",
+      ".items[5].name",
+      ".items[5].price",
+      ".items[5].quantity",
+      ".items[6].amount",
+      ".items[6].name",
+      ".items[6].price",
+      ".items[6].quantity",
+      ".items[7].amount",
+      ".items[7].name",
+      ".items[7].price",
+      ".items[7].quantity",
+      ".items[8].amount",
+      ".items[8].name",
+      ".items[8].price",
+      ".items[8].quantity",
+      ".items[9].amount",
+      ".items[9].name",
+      ".items[9].price",
+      ".items[9].quantity",
+      ".supplier.iban",
+      ".supplier.name",
+      ".valid_until",
+      ".vat"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer",
+      "iban_format",
+      "iban_registry",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_subtotal",
+      "arithmetic_vat",
+      "arithmetic_total"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-03-crop.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 849,
+      "prompt_tokens": 1267,
+      "total_tokens": 2116,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.038033399963751435,
+      "model": 26.767,
+      "rules": 0.0012640999630093575
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 950,
+        "bytes": 159843
+      },
+      "sent": {
+        "width": 900,
+        "height": 690,
+        "bytes": 136181
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "correct",
+      ".items[10].name": "correct",
+      ".items[10].price": "correct",
+      ".items[10].quantity": "correct",
+      ".items[10].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "correct",
+      ".items[4].name": "correct",
+      ".items[4].price": "wrong",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "correct",
+      ".items[5].name": "wrong",
+      ".items[5].price": "correct",
+      ".items[5].quantity": "correct",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "correct",
+      ".items[6].name": "wrong",
+      ".items[6].price": "correct",
+      ".items[6].quantity": "correct",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "correct",
+      ".items[7].name": "correct",
+      ".items[7].price": "correct",
+      ".items[7].quantity": "correct",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "correct",
+      ".items[8].name": "correct",
+      ".items[8].price": "correct",
+      ".items[8].quantity": "correct",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "correct",
+      ".items[9].name": "wrong",
+      ".items[9].price": "correct",
+      ".items[9].quantity": "correct",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "invented",
+      ".total_without_vat": "invented",
+      ".valid_until": "invented",
+      ".vat": "invented"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".items[4].price",
+      ".items[5].name",
+      ".items[6].name",
+      ".items[9].name",
+      ".total",
+      ".total_without_vat",
+      ".valid_until",
+      ".vat"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer",
+      "arithmetic_line",
+      "arithmetic_subtotal",
+      "arithmetic_vat",
+      "arithmetic_total"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-04.png",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 480,
+      "prompt_tokens": 1247,
+      "total_tokens": 1727,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.054037899943068624,
+      "model": 22.0959,
+      "rules": 0.0006817998364567757
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 177331
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 94527
+      }
+    },
+    "field_results": {
+      ".buyer.code": "wrong",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "wrong",
+      ".supplier.iban": "wrong",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "invented",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.code",
+      ".buyer.name",
+      ".supplier.code",
+      ".supplier.iban",
+      ".valid_until"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "code_checksum",
+      "code_checksum",
+      "buyer",
+      "iban_format",
+      "iban_registry"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-05.png",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 453,
+      "prompt_tokens": 1247,
+      "total_tokens": 1700,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1246,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.057240699883550406,
+      "model": 15.3276,
+      "rules": 0.0006897000130265951
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 178194
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 93036
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-05-blur.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 455,
+      "prompt_tokens": 1247,
+      "total_tokens": 1702,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.0636767998803407,
+      "model": 14.9108,
+      "rules": 0.0008236998692154884
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 93451
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 47357
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "wrong",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".items[0].name",
+      ".items[1].name",
+      ".items[2].name",
+      ".number",
+      ".supplier.name"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "iban_registry",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-05-lowres.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 453,
+      "prompt_tokens": 1247,
+      "total_tokens": 1700,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.003087799996137619,
+      "model": 15.9387,
+      "rules": 0.0006957000587135553
+    },
+    "image": {
+      "original": {
+        "width": 396,
+        "height": 561,
+        "bytes": 28282
+      },
+      "sent": {
+        "width": 396,
+        "height": 561,
+        "bytes": 36932
+      }
+    },
+    "field_results": {
+      ".buyer.code": "wrong",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.code",
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number",
+      ".supplier.name"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "code_checksum",
+      "buyer",
+      "iban_registry",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-05-jpeg.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 453,
+      "prompt_tokens": 1247,
+      "total_tokens": 1700,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.05359120015054941,
+      "model": 15.7908,
+      "rules": 0.0008221000898629427
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 68006
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 92068
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".items[2].name",
+      ".number"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-05-faded.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 454,
+      "prompt_tokens": 1247,
+      "total_tokens": 1701,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.04645369993522763,
+      "model": 15.7998,
+      "rules": 0.0008701998740434647
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 96804
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 44152
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".items[2].name",
+      ".number"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-05-photo.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 447,
+      "prompt_tokens": 1247,
+      "total_tokens": 1694,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.055355999851599336,
+      "model": 15.7989,
+      "rules": 0.0007501998916268349
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1789,
+        "bytes": 176202
+      },
+      "sent": {
+        "width": 624,
+        "height": 900,
+        "bytes": 98943
+      }
+    },
+    "field_results": {
+      ".buyer.code": "wrong",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "wrong",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.code",
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number",
+      ".supplier.name",
+      ".valid_until"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "code_checksum",
+      "buyer",
+      "iban_registry",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-05-crop.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 418,
+      "prompt_tokens": 1269,
+      "total_tokens": 1687,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.027430899906903505,
+      "model": 15.6767,
+      "rules": 0.0020312999840825796
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 718,
+        "bytes": 108891
+      },
+      "sent": {
+        "width": 900,
+        "height": 521,
+        "bytes": 92394
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "invented",
+      ".total_without_vat": "invented",
+      ".valid_until": "correct",
+      ".vat": "invented"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number",
+      ".total",
+      ".total_without_vat",
+      ".vat"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "arithmetic_line",
+      "arithmetic_subtotal",
+      "arithmetic_vat"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-06.png",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 367,
+      "prompt_tokens": 1247,
+      "total_tokens": 1614,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.04915400012396276,
+      "model": 14.5257,
+      "rules": 0.0006881000008434057
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 170691
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 84612
+      }
+    },
+    "field_results": {
+      ".buyer.code": "wrong",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "wrong",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.code",
+      ".buyer.name",
+      ".items[1].name",
+      ".number",
+      ".supplier.code"
+    ],
+    "fields_checked": 22,
+    "issues": [
+      "code_checksum",
+      "code_checksum",
+      "buyer",
+      "iban_checksum",
+      "iban_registry"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-07.png",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 343,
+      "prompt_tokens": 1247,
+      "total_tokens": 1590,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.06395100010558963,
+      "model": 13.2438,
+      "rules": 0.0008058999665081501
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 166644
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 85353
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "correct",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".date",
+      ".supplier.name"
+    ],
+    "fields_checked": 22,
+    "issues": [
+      "buyer",
+      "iban_registry"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-08.png",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 347,
+      "prompt_tokens": 1247,
+      "total_tokens": 1594,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.05886249989271164,
+      "model": 13.2607,
+      "rules": 0.0010824999772012234
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 179039
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 94261
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "wrong",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".supplier.iban"
+    ],
+    "fields_checked": 22,
+    "issues": [
+      "buyer",
+      "iban_format",
+      "iban_registry"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/nakladna-09.png",
+    "side": 900,
+    "expected_decision": "reject",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "reject",
+    "usage": {
+      "completion_tokens": 405,
+      "prompt_tokens": 1247,
+      "total_tokens": 1652,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1246,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.05604779999703169,
+      "model": 13.5597,
+      "rules": 7.950002327561378e-05
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 169913
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 89285
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "wrong",
+      ".items[0].amount": "correct",
+      ".items[0].name": "wrong",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "invented",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".document_type",
+      ".items[0].name",
+      ".items[1].name",
+      ".number",
+      ".supplier.name",
+      ".valid_until"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "document_type"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "own/dark-01.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 418,
+      "prompt_tokens": 1247,
+      "total_tokens": 1665,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.053021600004285574,
+      "model": 14.2411,
+      "rules": 0.0006864999886602163
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 135776
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 76266
+      }
+    },
+    "field_results": {
+      ".buyer.code": "wrong",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "wrong",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.code",
+      ".buyer.name",
+      ".date",
+      ".number",
+      ".supplier.code",
+      ".supplier.name"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "code_checksum",
+      "code_checksum",
+      "buyer",
+      "iban_registry"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "own/dark-05.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 454,
+      "prompt_tokens": 1247,
+      "total_tokens": 1701,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.05615899991244078,
+      "model": 15.3805,
+      "rules": 0.0008037998341023922
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 137808
+      },
+      "sent": {
+        "width": 636,
+        "height": 900,
+        "bytes": 78716
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "wrong",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[0].name",
+      ".items[2].name",
+      ".number"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "own/degraded-06.jpg",
+    "side": 900,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 325,
+      "prompt_tokens": 1267,
+      "total_tokens": 1592,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.061830699909478426,
+      "model": 14.2561,
+      "rules": 0.0024663000367581844
+    },
+    "image": {
+      "original": {
+        "width": 1474,
+        "height": 1910,
+        "bytes": 113066
+      },
+      "sent": {
+        "width": 695,
+        "height": 900,
+        "bytes": 67221
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "wrong",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[1].name",
+      ".number",
+      ".supplier.iban"
+    ],
+    "fields_checked": 22,
+    "issues": [
+      "buyer",
+      "iban_checksum",
+      "iban_registry"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-01.png",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 399,
+      "prompt_tokens": 1944,
+      "total_tokens": 2343,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1943,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.06473970017395914,
+      "model": 16.4778,
+      "rules": 0.0022317999973893166
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 179639
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 209811
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".number"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-01-blur.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 413,
+      "prompt_tokens": 1944,
+      "total_tokens": 2357,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07797569991089404,
+      "model": 8.844,
+      "rules": 0.0023354999721050262
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 92034
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 106664
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "wrong",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".items[2].name",
+      ".number",
+      ".valid_until"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-01-lowres.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 411,
+      "prompt_tokens": 1247,
+      "total_tokens": 1658,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1246,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.003320199903100729,
+      "model": 14.6643,
+      "rules": 0.000668700085952878
+    },
+    "image": {
+      "original": {
+        "width": 396,
+        "height": 561,
+        "bytes": 27949
+      },
+      "sent": {
+        "width": 396,
+        "height": 561,
+        "bytes": 36593
+      }
+    },
+    "field_results": {
+      ".buyer.code": "wrong",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "wrong",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.code",
+      ".buyer.name",
+      ".date",
+      ".items[0].name",
+      ".items[1].name",
+      ".items[2].name",
+      ".number"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "code_checksum",
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-01-jpeg.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 415,
+      "prompt_tokens": 1944,
+      "total_tokens": 2359,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07659640000201762,
+      "model": 15.7046,
+      "rules": 0.0007102999370545149
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 66954
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 215587
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "wrong",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".items[0].name",
+      ".number"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-01-faded.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 414,
+      "prompt_tokens": 1944,
+      "total_tokens": 2358,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.06808579992502928,
+      "model": 17.4337,
+      "rules": 0.000667500076815486
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 95358
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 109458
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".number"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-01-photo.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 400,
+      "prompt_tokens": 1944,
+      "total_tokens": 2344,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.08202260010875762,
+      "model": 17.5528,
+      "rules": 0.0006393999792635441
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1789,
+        "bytes": 170172
+      },
+      "sent": {
+        "width": 1109,
+        "height": 1600,
+        "bytes": 233763
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".number"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-01-crop.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 390,
+      "prompt_tokens": 1250,
+      "total_tokens": 1640,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.008810200029984117,
+      "model": 15.9392,
+      "rules": 0.0010250001214444637
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 678,
+        "bytes": 102631
+      },
+      "sent": {
+        "width": 1240,
+        "height": 678,
+        "bytes": 129986
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "invented",
+      ".total_without_vat": "invented",
+      ".valid_until": "correct",
+      ".vat": "invented"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".total",
+      ".total_without_vat",
+      ".vat"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "buyer",
+      "arithmetic_subtotal",
+      "arithmetic_vat"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-02.png",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 445,
+      "prompt_tokens": 1944,
+      "total_tokens": 2389,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07847770000807941,
+      "model": 16.2607,
+      "rules": 0.0007064000237733126
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 174163
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 201093
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "wrong"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".number",
+      ".vat"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "required"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-03.png",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 791,
+      "prompt_tokens": 1944,
+      "total_tokens": 2735,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07764900010079145,
+      "model": 24.1074,
+      "rules": 0.0008960999548435211
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 212004
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 272567
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "correct",
+      ".items[10].name": "correct",
+      ".items[10].price": "correct",
+      ".items[10].quantity": "correct",
+      ".items[10].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "correct",
+      ".items[4].name": "correct",
+      ".items[4].price": "correct",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "correct",
+      ".items[5].name": "correct",
+      ".items[5].price": "wrong",
+      ".items[5].quantity": "correct",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "correct",
+      ".items[6].name": "correct",
+      ".items[6].price": "wrong",
+      ".items[6].quantity": "correct",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "correct",
+      ".items[7].name": "correct",
+      ".items[7].price": "correct",
+      ".items[7].quantity": "correct",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "wrong",
+      ".items[8].name": "correct",
+      ".items[8].price": "wrong",
+      ".items[8].quantity": "correct",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "wrong",
+      ".items[9].name": "wrong",
+      ".items[9].price": "wrong",
+      ".items[9].quantity": "correct",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "wrong"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".items[5].price",
+      ".items[6].price",
+      ".items[8].amount",
+      ".items[8].price",
+      ".items[9].amount",
+      ".items[9].name",
+      ".items[9].price",
+      ".vat"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_subtotal",
+      "arithmetic_vat",
+      "arithmetic_total"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-03-blur.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 395,
+      "prompt_tokens": 1944,
+      "total_tokens": 2339,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.06986940000206232,
+      "model": 23.5488,
+      "rules": 0.0008334999438375235
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 112642
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 133491
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "wrong",
+      ".items[0].name": "wrong",
+      ".items[0].price": "wrong",
+      ".items[0].quantity": "wrong",
+      ".items[0].unit": "wrong",
+      ".items[10].amount": "missing",
+      ".items[10].name": "missing",
+      ".items[10].price": "missing",
+      ".items[10].quantity": "missing",
+      ".items[10].unit": "missing",
+      ".items[1].amount": "wrong",
+      ".items[1].name": "wrong",
+      ".items[1].price": "wrong",
+      ".items[1].quantity": "wrong",
+      ".items[1].unit": "wrong",
+      ".items[2].amount": "wrong",
+      ".items[2].name": "wrong",
+      ".items[2].price": "wrong",
+      ".items[2].quantity": "wrong",
+      ".items[2].unit": "wrong",
+      ".items[3].amount": "missing",
+      ".items[3].name": "missing",
+      ".items[3].price": "missing",
+      ".items[3].quantity": "missing",
+      ".items[3].unit": "missing",
+      ".items[4].amount": "missing",
+      ".items[4].name": "missing",
+      ".items[4].price": "missing",
+      ".items[4].quantity": "missing",
+      ".items[4].unit": "missing",
+      ".items[5].amount": "missing",
+      ".items[5].name": "missing",
+      ".items[5].price": "missing",
+      ".items[5].quantity": "missing",
+      ".items[5].unit": "missing",
+      ".items[6].amount": "missing",
+      ".items[6].name": "missing",
+      ".items[6].price": "missing",
+      ".items[6].quantity": "missing",
+      ".items[6].unit": "missing",
+      ".items[7].amount": "missing",
+      ".items[7].name": "missing",
+      ".items[7].price": "missing",
+      ".items[7].quantity": "missing",
+      ".items[7].unit": "missing",
+      ".items[8].amount": "missing",
+      ".items[8].name": "missing",
+      ".items[8].price": "missing",
+      ".items[8].quantity": "missing",
+      ".items[8].unit": "missing",
+      ".items[9].amount": "missing",
+      ".items[9].name": "missing",
+      ".items[9].price": "missing",
+      ".items[9].quantity": "missing",
+      ".items[9].unit": "missing",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".items[0].amount",
+      ".items[0].name",
+      ".items[0].price",
+      ".items[0].quantity",
+      ".items[0].unit",
+      ".items[10].amount",
+      ".items[10].name",
+      ".items[10].price",
+      ".items[10].quantity",
+      ".items[10].unit",
+      ".items[1].amount",
+      ".items[1].name",
+      ".items[1].price",
+      ".items[1].quantity",
+      ".items[1].unit",
+      ".items[2].amount",
+      ".items[2].name",
+      ".items[2].price",
+      ".items[2].quantity",
+      ".items[2].unit",
+      ".items[3].amount",
+      ".items[3].name",
+      ".items[3].price",
+      ".items[3].quantity",
+      ".items[3].unit",
+      ".items[4].amount",
+      ".items[4].name",
+      ".items[4].price",
+      ".items[4].quantity",
+      ".items[4].unit",
+      ".items[5].amount",
+      ".items[5].name",
+      ".items[5].price",
+      ".items[5].quantity",
+      ".items[5].unit",
+      ".items[6].amount",
+      ".items[6].name",
+      ".items[6].price",
+      ".items[6].quantity",
+      ".items[6].unit",
+      ".items[7].amount",
+      ".items[7].name",
+      ".items[7].price",
+      ".items[7].quantity",
+      ".items[7].unit",
+      ".items[8].amount",
+      ".items[8].name",
+      ".items[8].price",
+      ".items[8].quantity",
+      ".items[8].unit",
+      ".items[9].amount",
+      ".items[9].name",
+      ".items[9].price",
+      ".items[9].quantity",
+      ".items[9].unit",
+      ".supplier.name"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer",
+      "iban_registry",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_subtotal"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-03-lowres.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 842,
+      "prompt_tokens": 1247,
+      "total_tokens": 2089,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1246,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.0035846999380737543,
+      "model": 21.74,
+      "rules": 0.0026153000071644783
+    },
+    "image": {
+      "original": {
+        "width": 396,
+        "height": 561,
+        "bytes": 35519
+      },
+      "sent": {
+        "width": 396,
+        "height": 561,
+        "bytes": 46645
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "wrong",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "wrong",
+      ".items[10].name": "correct",
+      ".items[10].price": "wrong",
+      ".items[10].quantity": "correct",
+      ".items[10].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "wrong",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "correct",
+      ".items[4].name": "wrong",
+      ".items[4].price": "correct",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "correct",
+      ".items[5].name": "wrong",
+      ".items[5].price": "wrong",
+      ".items[5].quantity": "correct",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "correct",
+      ".items[6].name": "wrong",
+      ".items[6].price": "correct",
+      ".items[6].quantity": "correct",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "correct",
+      ".items[7].name": "correct",
+      ".items[7].price": "correct",
+      ".items[7].quantity": "correct",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "correct",
+      ".items[8].name": "wrong",
+      ".items[8].price": "correct",
+      ".items[8].quantity": "correct",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "wrong",
+      ".items[9].name": "wrong",
+      ".items[9].price": "correct",
+      ".items[9].quantity": "correct",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "wrong",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "wrong"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[0].name",
+      ".items[10].amount",
+      ".items[10].price",
+      ".items[1].name",
+      ".items[2].name",
+      ".items[3].price",
+      ".items[4].name",
+      ".items[5].name",
+      ".items[5].price",
+      ".items[6].name",
+      ".items[8].name",
+      ".items[9].amount",
+      ".items[9].name",
+      ".supplier.iban",
+      ".vat"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer",
+      "iban_format",
+      "iban_registry",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_subtotal",
+      "arithmetic_vat",
+      "arithmetic_total"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-03-jpeg.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 789,
+      "prompt_tokens": 1944,
+      "total_tokens": 2733,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07538220006972551,
+      "model": 27.8006,
+      "rules": 0.0008412001188844442
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 82043
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 279551
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "correct",
+      ".items[10].name": "correct",
+      ".items[10].price": "correct",
+      ".items[10].quantity": "correct",
+      ".items[10].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "wrong",
+      ".items[4].name": "correct",
+      ".items[4].price": "wrong",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "correct",
+      ".items[5].name": "correct",
+      ".items[5].price": "wrong",
+      ".items[5].quantity": "correct",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "correct",
+      ".items[6].name": "correct",
+      ".items[6].price": "wrong",
+      ".items[6].quantity": "correct",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "correct",
+      ".items[7].name": "correct",
+      ".items[7].price": "correct",
+      ".items[7].quantity": "correct",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "wrong",
+      ".items[8].name": "correct",
+      ".items[8].price": "wrong",
+      ".items[8].quantity": "correct",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "wrong",
+      ".items[9].name": "wrong",
+      ".items[9].price": "wrong",
+      ".items[9].quantity": "correct",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "wrong"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".items[4].amount",
+      ".items[4].price",
+      ".items[5].price",
+      ".items[6].price",
+      ".items[8].amount",
+      ".items[8].price",
+      ".items[9].amount",
+      ".items[9].name",
+      ".items[9].price",
+      ".vat"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_line",
+      "arithmetic_subtotal",
+      "arithmetic_vat",
+      "arithmetic_total"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-03-faded.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 838,
+      "prompt_tokens": 1944,
+      "total_tokens": 2782,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.069001599913463,
+      "model": 30.5334,
+      "rules": 0.0009914000984281301
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 121740
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 142191
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "correct",
+      ".items[10].name": "correct",
+      ".items[10].price": "correct",
+      ".items[10].quantity": "correct",
+      ".items[10].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "wrong",
+      ".items[4].name": "correct",
+      ".items[4].price": "wrong",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "correct",
+      ".items[5].name": "correct",
+      ".items[5].price": "correct",
+      ".items[5].quantity": "correct",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "correct",
+      ".items[6].name": "correct",
+      ".items[6].price": "correct",
+      ".items[6].quantity": "correct",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "correct",
+      ".items[7].name": "correct",
+      ".items[7].price": "correct",
+      ".items[7].quantity": "correct",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "correct",
+      ".items[8].name": "correct",
+      ".items[8].price": "correct",
+      ".items[8].quantity": "correct",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "correct",
+      ".items[9].name": "wrong",
+      ".items[9].price": "correct",
+      ".items[9].quantity": "correct",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".items[4].amount",
+      ".items[4].price",
+      ".items[9].name"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer",
+      "arithmetic_line",
+      "arithmetic_subtotal"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-03-photo.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 970,
+      "prompt_tokens": 1944,
+      "total_tokens": 2914,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07728079985827208,
+      "model": 33.537,
+      "rules": 0.0008552998770028353
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1789,
+        "bytes": 193401
+      },
+      "sent": {
+        "width": 1109,
+        "height": 1600,
+        "bytes": 259518
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "correct",
+      ".items[10].name": "correct",
+      ".items[10].price": "correct",
+      ".items[10].quantity": "correct",
+      ".items[10].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "correct",
+      ".items[4].name": "correct",
+      ".items[4].price": "correct",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "correct",
+      ".items[5].name": "correct",
+      ".items[5].price": "correct",
+      ".items[5].quantity": "correct",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "correct",
+      ".items[6].name": "correct",
+      ".items[6].price": "correct",
+      ".items[6].quantity": "correct",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "correct",
+      ".items[7].name": "correct",
+      ".items[7].price": "correct",
+      ".items[7].quantity": "correct",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "correct",
+      ".items[8].name": "correct",
+      ".items[8].price": "correct",
+      ".items[8].quantity": "correct",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "correct",
+      ".items[9].name": "wrong",
+      ".items[9].price": "correct",
+      ".items[9].quantity": "correct",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[9].name"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-03-crop.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 853,
+      "prompt_tokens": 1364,
+      "total_tokens": 2217,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.01125280000269413,
+      "model": 32.174,
+      "rules": 0.002032799879088998
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 950,
+        "bytes": 159843
+      },
+      "sent": {
+        "width": 1240,
+        "height": 950,
+        "bytes": 200055
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "wrong",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[10].amount": "correct",
+      ".items[10].name": "correct",
+      ".items[10].price": "correct",
+      ".items[10].quantity": "correct",
+      ".items[10].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".items[4].amount": "correct",
+      ".items[4].name": "correct",
+      ".items[4].price": "correct",
+      ".items[4].quantity": "correct",
+      ".items[4].unit": "correct",
+      ".items[5].amount": "correct",
+      ".items[5].name": "correct",
+      ".items[5].price": "correct",
+      ".items[5].quantity": "correct",
+      ".items[5].unit": "correct",
+      ".items[6].amount": "correct",
+      ".items[6].name": "correct",
+      ".items[6].price": "correct",
+      ".items[6].quantity": "correct",
+      ".items[6].unit": "correct",
+      ".items[7].amount": "correct",
+      ".items[7].name": "correct",
+      ".items[7].price": "correct",
+      ".items[7].quantity": "correct",
+      ".items[7].unit": "correct",
+      ".items[8].amount": "correct",
+      ".items[8].name": "wrong",
+      ".items[8].price": "correct",
+      ".items[8].quantity": "correct",
+      ".items[8].unit": "correct",
+      ".items[9].amount": "correct",
+      ".items[9].name": "wrong",
+      ".items[9].price": "correct",
+      ".items[9].quantity": "correct",
+      ".items[9].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "invented",
+      ".total_without_vat": "invented",
+      ".valid_until": "invented",
+      ".vat": "invented"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[0].name",
+      ".items[1].name",
+      ".items[8].name",
+      ".items[9].name",
+      ".total",
+      ".total_without_vat",
+      ".valid_until",
+      ".vat"
+    ],
+    "fields_checked": 67,
+    "issues": [
+      "buyer",
+      "arithmetic_subtotal",
+      "arithmetic_vat",
+      "arithmetic_total"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-04.png",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 441,
+      "prompt_tokens": 1944,
+      "total_tokens": 2385,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07655659993179142,
+      "model": 23.4404,
+      "rules": 0.00086240004748106
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 177331
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 221714
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "invented",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".valid_until"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "date"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-05.png",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 431,
+      "prompt_tokens": 1944,
+      "total_tokens": 2375,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07313190004788339,
+      "model": 18.1272,
+      "rules": 0.0007801000028848648
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 178194
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 213908
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "date",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-05-blur.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 453,
+      "prompt_tokens": 1944,
+      "total_tokens": 2397,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.06605590018443763,
+      "model": 18.3493,
+      "rules": 0.0010171998292207718
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 93451
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 107195
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number",
+      ".supplier.name"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "iban_registry",
+      "date",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-05-lowres.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 453,
+      "prompt_tokens": 1247,
+      "total_tokens": 1700,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1246,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.003749700030311942,
+      "model": 16.6857,
+      "rules": 0.0006609000265598297
+    },
+    "image": {
+      "original": {
+        "width": 396,
+        "height": 561,
+        "bytes": 28282
+      },
+      "sent": {
+        "width": 396,
+        "height": 561,
+        "bytes": 36932
+      }
+    },
+    "field_results": {
+      ".buyer.code": "wrong",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.code",
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number",
+      ".supplier.name"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "code_checksum",
+      "buyer",
+      "iban_registry",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-05-jpeg.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 453,
+      "prompt_tokens": 1944,
+      "total_tokens": 2397,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.09511450002901256,
+      "model": 16.5718,
+      "rules": 0.0008084999863058329
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 68006
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 217568
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "date",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-05-faded.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 453,
+      "prompt_tokens": 1944,
+      "total_tokens": 2397,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.06801179982721806,
+      "model": 18.7713,
+      "rules": 0.0007752000819891691
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 96804
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 111191
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "date",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-05-photo.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 516,
+      "prompt_tokens": 1944,
+      "total_tokens": 2460,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.06921759992837906,
+      "model": 19.9391,
+      "rules": 0.0010013000573962927
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1789,
+        "bytes": 176202
+      },
+      "sent": {
+        "width": 1109,
+        "height": 1600,
+        "bytes": 239314
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "wrong",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number",
+      ".valid_until"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "date",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "degraded/rahunok-05-crop.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 420,
+      "prompt_tokens": 1269,
+      "total_tokens": 1689,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.01147319981828332,
+      "model": 18.3493,
+      "rules": 0.0008390999864786863
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 718,
+        "bytes": 108891
+      },
+      "sent": {
+        "width": 1240,
+        "height": 718,
+        "bytes": 137823
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "invented",
+      ".total_without_vat": "invented",
+      ".valid_until": "correct",
+      ".vat": "invented"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".total",
+      ".total_without_vat",
+      ".vat"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "arithmetic_line",
+      "arithmetic_subtotal",
+      "arithmetic_vat"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-06.png",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 333,
+      "prompt_tokens": 1944,
+      "total_tokens": 2277,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.08274590014480054,
+      "model": 15.3219,
+      "rules": 0.0006114998832345009
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 170691
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 192849
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[1].name",
+      ".number"
+    ],
+    "fields_checked": 22,
+    "issues": [
+      "buyer",
+      "iban_checksum",
+      "iban_registry",
+      "date"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-07.png",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 322,
+      "prompt_tokens": 1944,
+      "total_tokens": 2266,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07379669998772442,
+      "model": 14.805,
+      "rules": 0.0008888999000191689
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 166644
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 193242
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "correct",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "wrong",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".items[0].name"
+    ],
+    "fields_checked": 22,
+    "issues": [
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/rahunok-08.png",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 324,
+      "prompt_tokens": 1944,
+      "total_tokens": 2268,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07291350001469254,
+      "model": 14.5646,
+      "rules": 0.0006301000248640776
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 179039
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 217960
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name"
+    ],
+    "fields_checked": 22,
+    "issues": [
+      "buyer",
+      "iban_registry"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "clean/nakladna-09.png",
+    "side": 1600,
+    "expected_decision": "reject",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "reject",
+    "usage": {
+      "completion_tokens": 381,
+      "prompt_tokens": 1944,
+      "total_tokens": 2325,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07439299998804927,
+      "model": 15.4815,
+      "rules": 4.559988155961037e-05
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 169913
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 205305
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "wrong",
+      ".items[0].amount": "correct",
+      ".items[0].name": "wrong",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "invented",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".document_type",
+      ".items[0].name",
+      ".items[1].name",
+      ".valid_until"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "document_type"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "own/dark-01.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 399,
+      "prompt_tokens": 1944,
+      "total_tokens": 2343,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07639060006476939,
+      "model": 16.6869,
+      "rules": 0.0009206000249832869
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 135776
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 187223
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".number"
+    ],
+    "fields_checked": 27,
+    "issues": [
+      "buyer"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "own/dark-05.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 431,
+      "prompt_tokens": 1944,
+      "total_tokens": 2375,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07991939992643893,
+      "model": 17.617,
+      "rules": 0.0006806999444961548
+    },
+    "image": {
+      "original": {
+        "width": 1240,
+        "height": 1754,
+        "bytes": 137808
+      },
+      "sent": {
+        "width": 1131,
+        "height": 1600,
+        "bytes": 189686
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "wrong",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".date",
+      ".items[2].name",
+      ".number"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "date",
+      "arithmetic_line"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "own/degraded-06.jpg",
+    "side": 1600,
+    "expected_decision": "review",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 333,
+      "prompt_tokens": 2144,
+      "total_tokens": 2477,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.07951890002004802,
+      "model": 17.3231,
+      "rules": 0.0005437000654637814
+    },
+    "image": {
+      "original": {
+        "width": 1474,
+        "height": 1910,
+        "bytes": 113066
+      },
+      "sent": {
+        "width": 1235,
+        "height": 1600,
+        "bytes": 167277
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "wrong",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "correct",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".items[1].name",
+      ".number"
+    ],
+    "fields_checked": 22,
+    "issues": [
+      "buyer",
+      "iban_checksum",
+      "iban_registry"
+    ],
+    "silent_errors": []
+  }
+]

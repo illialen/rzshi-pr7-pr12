@@ -1,4 +1,3 @@
-from starlette.concurrency import run_in_threadpool
 """Веб-рівень застосунку: сторінка розбору рахунків і JSON-ендпоінти.
 
 Цей файл не знає ані як готується зображення, ані якою моделлю й за
@@ -20,6 +19,7 @@ from pathlib import Path
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 
 from . import extraction
 
@@ -72,10 +72,8 @@ async def api_extract(image: UploadFile = File(...)) -> dict:
     Сторінка очікує обʼєкт із полями `decision`, `reasons`, `document`,
     `issues`, `image`, `model`, `elapsed`, `usage` — див. `result_to_dict`.
 
-    Збої тут не оброблено. Порожній файл, не зображення, завеликий файл,
-    таймаут або ліміт моделі, невалідна відповідь — усе це поки що
-    закінчується помилкою 500. Який статус і яке повідомлення має
-    отримати сторінка в кожному випадку — вирішуєте ви.
+    Помилки завантаження та провайдера повертаються з відповідним
+    HTTP-статусом і повідомленням для сторінки.
     """
     from .images import ImageError, UPLOAD_MAX_BYTES
     from .llm import LLMError

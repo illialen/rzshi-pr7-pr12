@@ -4,6 +4,7 @@ import copy
 import json
 import os
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from PIL import Image, ImageEnhance
@@ -64,6 +65,23 @@ def summarize(rows):
                   f"поля {dict(fields)}, критичні {dict(critical_fields)}, тихі помилки {silent}")
 
 
+def evaluate_sample(file, expected, side):
+    row = {"file": file, "side": side, "expected_decision": expected["expected_decision"],
+           "model": os.getenv("LLM_MODEL")}
+    try:
+        result = extraction.process((samples / file).read_bytes())
+        known = fields(expected["fields"])
+        fields_report = compare_fields(fields(result.document), known)
+        row.update(decision=result.decision, usage=result.usage, elapsed=result.elapsed,
+                   image=result.image, model=result.model, field_results=fields_report,
+                   mismatches=[path for path, state in fields_report.items() if state != "correct"],
+                   fields_checked=len(known), issues=[issue.rule for issue in result.issues])
+        row["silent_errors"] = row["mismatches"] if result.decision == "auto" else []
+    except (llm.LLMError, ImageError) as exc:
+        row.update(status=exc.status, error=str(exc))
+    return row
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rules-only", action="store_true", help="Перевірити чисту розмітку без моделі.")
@@ -71,7 +89,10 @@ def main():
     parser.add_argument("--files", nargs="+", help="Шляхи до вибраних файлів відносно samples.")
     parser.add_argument("--out", type=Path, default=samples/"results.json")
     parser.add_argument("--summary", type=Path, help="Підсумувати збережений JSON без викликів моделі.")
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("--workers має бути ≥ 1")
     if args.summary:
         summarize(json.loads(args.summary.read_text(encoding="utf-8")))
         return
@@ -97,33 +118,20 @@ def main():
     phone_name = "own/phone-02.jpg"
     if (samples / phone_name).is_file():
         truth[phone_name] = copy.deepcopy(truth["clean/rahunok-02.png"])
-    rows=[]
+    files = args.files or list(truth)
+    if unknown := set(files) - truth.keys():
+        parser.error("Немає розмічених зразків: " + ", ".join(sorted(unknown)))
+    rows = []
     for side in args.side:
-        os.environ["IMAGE_MAX_SIDE"]=str(side)
-        for file,expected in truth.items():
-            if args.files and file not in args.files:
-                continue
-            row = {"file": file, "side": side, "expected_decision": expected["expected_decision"],
-                   "model": os.getenv("LLM_MODEL")}
-            try:
-                result=extraction.process((samples/file).read_bytes())
-                seen=fields(result.document)
-                known=fields(expected["fields"])
-                fields_report = compare_fields(seen, known)
-                row.update(decision=result.decision, usage=result.usage, elapsed=result.elapsed,
-                           image=result.image, model=result.model,
-                           field_results=fields_report,
-                           mismatches=[path for path, state in fields_report.items() if state != "correct"],
-                           fields_checked=len(known), issues=[i.rule for i in result.issues])
-                row["silent_errors"] = row["mismatches"] if result.decision == "auto" else []
-            except (llm.LLMError,ImageError) as exc:
-                row.update(status=exc.status,error=str(exc))
-            rows.append(row)
-            path=args.out
-            alt=path.with_suffix(".tmp")
-            alt.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
-            alt.replace(path)
-            print(file,side,row.get("decision",row.get("status")),flush=True)
+        os.environ["IMAGE_MAX_SIDE"] = str(side)
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            batch = pool.map(lambda file: evaluate_sample(file, truth[file], side), files)
+            for row in batch:
+                rows.append(row)
+                temporary = args.out.with_suffix(".tmp")
+                temporary.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                temporary.replace(args.out)
+                print(row["file"], side, row.get("decision", row.get("status")), flush=True)
     summarize(rows)
 
 if __name__=="__main__":

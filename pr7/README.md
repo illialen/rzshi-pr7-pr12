@@ -8,7 +8,7 @@
 
 ## Запуск і перевірка
 
-Задайте OpenAI-сумісну мультимодальну модель у `.env`. Як приклад локальної конфігурації див. [README репозиторію](../README.md). Запустіть `python -m uvicorn app.main:app` із папки ПР7. На сторінці можна завантажити файл із `samples/clean/` або його спотворений варіант із `samples/degraded/`.
+Задайте OpenAI-сумісну мультимодальну модель у `.env`. Для локального прогону використано [Qwen 3 VL 2B Instruct](https://ollama.com/library/qwen3-vl:2b-instruct) з адресою Ollama з [README репозиторію](../README.md). Запустіть `python -m uvicorn app.main:app` із папки ПР7. На сторінці можна завантажити файл із `samples/clean/` або його спотворений варіант із `samples/degraded/`.
 
 ```text
 python evaluate.py --rules-only
