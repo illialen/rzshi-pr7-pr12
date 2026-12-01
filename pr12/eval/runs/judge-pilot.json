@@ -15,7 +15,7 @@
    "prompt_version": "facts-v1",
    "temperature": 0.3,
    "max_tokens": 600,
-   "app_dir": "C:\\Users\\illya\\Desktop\\pr1\\rzshi-pr7-pr12\\pr11",
+   "app_dir": "pr11",
    "use_cache": false
   },
   "cases_file": "eval\\cases\\drafts.json",

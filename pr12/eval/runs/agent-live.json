@@ -9,7 +9,7 @@
    "temperature": null,
    "max_rounds": 3,
    "shop_today": null,
-   "app_dir": "C:\\Users\\illya\\Desktop\\pr1\\rzshi-pr7-pr12\\pr8"
+   "app_dir": "pr8"
   },
   "cases_file": "eval\\cases\\agent.json",
   "cases_sha256": "fe6187108933cff4",
