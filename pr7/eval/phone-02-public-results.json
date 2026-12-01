@@ -1,0 +1,171 @@
+[
+  {
+    "file": "own/phone-02-public.jpg",
+    "side": 1600,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 441,
+      "prompt_tokens": 2094,
+      "total_tokens": 2535,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.08518090005964041,
+      "model": 10.0449,
+      "rules": 0.0010761001612991095
+    },
+    "image": {
+      "original": {
+        "width": 1688,
+        "height": 2200,
+        "bytes": 1964159
+      },
+      "sent": {
+        "width": 1228,
+        "height": 1600,
+        "bytes": 776399
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "correct",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "correct",
+      ".supplier.code": "wrong",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "correct"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".supplier.code",
+      ".supplier.name"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "code_checksum",
+      "buyer",
+      "iban_registry"
+    ],
+    "silent_errors": []
+  },
+  {
+    "file": "own/phone-02-public.jpg",
+    "side": 900,
+    "expected_decision": "auto",
+    "model": "qwen3-vl:2b-instruct",
+    "decision": "review",
+    "usage": {
+      "completion_tokens": 439,
+      "prompt_tokens": 1267,
+      "total_tokens": 1706,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 188,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    },
+    "elapsed": {
+      "prepare": 0.09849429992027581,
+      "model": 8.1693,
+      "rules": 0.0005724001675844193
+    },
+    "image": {
+      "original": {
+        "width": 1688,
+        "height": 2200,
+        "bytes": 1964159
+      },
+      "sent": {
+        "width": 691,
+        "height": 900,
+        "bytes": 193873
+      }
+    },
+    "field_results": {
+      ".buyer.code": "correct",
+      ".buyer.name": "wrong",
+      ".date": "correct",
+      ".document_type": "correct",
+      ".items[0].amount": "correct",
+      ".items[0].name": "correct",
+      ".items[0].price": "correct",
+      ".items[0].quantity": "correct",
+      ".items[0].unit": "correct",
+      ".items[1].amount": "correct",
+      ".items[1].name": "correct",
+      ".items[1].price": "correct",
+      ".items[1].quantity": "correct",
+      ".items[1].unit": "correct",
+      ".items[2].amount": "correct",
+      ".items[2].name": "wrong",
+      ".items[2].price": "correct",
+      ".items[2].quantity": "correct",
+      ".items[2].unit": "correct",
+      ".items[3].amount": "correct",
+      ".items[3].name": "correct",
+      ".items[3].price": "correct",
+      ".items[3].quantity": "correct",
+      ".items[3].unit": "correct",
+      ".number": "wrong",
+      ".supplier.code": "correct",
+      ".supplier.iban": "correct",
+      ".supplier.name": "wrong",
+      ".total": "correct",
+      ".total_without_vat": "correct",
+      ".valid_until": "correct",
+      ".vat": "wrong"
+    },
+    "mismatches": [
+      ".buyer.name",
+      ".items[2].name",
+      ".number",
+      ".supplier.name",
+      ".vat"
+    ],
+    "fields_checked": 32,
+    "issues": [
+      "buyer",
+      "iban_registry",
+      "arithmetic_vat",
+      "arithmetic_total"
+    ],
+    "silent_errors": []
+  }
+]

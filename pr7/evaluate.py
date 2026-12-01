@@ -115,9 +115,12 @@ def main():
         truth[f"own/{name}"]=copy.deepcopy(truth[f"clean/{file}"])
     if (own / "degraded-06.jpg").is_file():
         truth["own/degraded-06.jpg"] = copy.deepcopy(truth["clean/rahunok-06.png"])
-    phone_name = "own/phone-02.jpg"
-    if (samples / phone_name).is_file():
-        truth[phone_name] = copy.deepcopy(truth["clean/rahunok-02.png"])
+    phone_samples = ("own/phone-02-public.jpg", "own/phone-02.jpg")
+    for phone_name in phone_samples:
+        if (samples / phone_name).is_file() and (not args.files or phone_name in args.files):
+            truth[phone_name] = copy.deepcopy(truth["clean/rahunok-02.png"])
+            if not args.files:
+                break
     files = args.files or list(truth)
     if unknown := set(files) - truth.keys():
         parser.error("Немає розмічених зразків: " + ", ".join(sorted(unknown)))
